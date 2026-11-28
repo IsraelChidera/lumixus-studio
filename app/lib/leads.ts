@@ -22,6 +22,17 @@ export const TIMELINE_OPTIONS = [
   "Just exploring",
 ] as const;
 
+export type LeadSource = "contact" | "checklist";
+
+export type ChecklistSummary = {
+  score: number;
+  total: number;
+  band: string;
+  areas: { title: string; score: number; max: number }[];
+  /** Unchecked items in the weakest areas */
+  gaps: string[];
+};
+
 /** What the form sends to /api/leads. */
 export type LeadInput = {
   fullName: string;
@@ -37,11 +48,22 @@ export type LeadInput = {
   page?: string;
   referrer?: string;
   utm?: string;
+  /** Which form sent it. Defaults to "contact". */
+  source?: LeadSource;
+  /** Score breakdown, sent with checklist leads */
+  checklist?: ChecklistSummary;
   /** Spam checks: hidden field that must stay empty, and ms since the form appeared */
   hp?: string;
   elapsedMs?: number;
 };
 
 export type LeadResponse =
-  | { ok: true; leadId: string; /** true when the prospect was sent a confirmation email */ autoReply?: boolean }
+  | {
+      ok: true;
+      leadId: string;
+      /** true when the prospect was sent a confirmation email */
+      autoReply?: boolean;
+      /** "checklist" when the email carried their checklist results */
+      autoReplyKind?: string;
+    }
   | { ok: false; error: string; fieldErrors?: Record<string, string> };

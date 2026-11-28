@@ -3,6 +3,8 @@
 import { motion, useReducedMotion } from "motion/react";
 import Container from "@/app/components/Elements/Container";
 import Button from "@/app/components/Elements/Button";
+import Link from "next/link";
+import { MdArrowOutward } from "react-icons/md";
 
 // The orbit is the growth system itself: three rings around the outcome.
 // Inner ring brings prospects in, middle ring converts them, outer ring
@@ -118,10 +120,10 @@ const Hero = () => {
     reduceMotion
       ? {}
       : {
-          initial: { y: 20, opacity: 0 },
-          animate: { y: 0, opacity: 1 },
-          transition: { duration: 0.6, delay, ease: "easeOut" as const },
-        };
+        initial: { y: 20, opacity: 0 },
+        animate: { y: 0, opacity: 1 },
+        transition: { duration: 0.6, delay, ease: "easeOut" as const },
+      };
 
   return (
     <header className="relative overflow-hidden bg-white">
@@ -170,13 +172,29 @@ const Hero = () => {
             </motion.p>
 
             <motion.div {...rise(0.24)} className="mt-9 flex flex-col sm:flex-row gap-3">
+              <Link
+                href="/checklist"
+                className="group inline-flex items-center justify-center gap-2.5 rounded-full border-2 border-primary/25 bg-primary/[0.04] px-6 py-3 text-sm font-semibold text-primary hover:border-primary hover:bg-primary/[0.08] transition-colors"
+              >
+                <span className="rounded-full bg-primary px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-white">
+                  Free
+                </span>
+                Get your website score
+                <MdArrowOutward className="text-base transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+              </Link>
               <Button href="#contact" variant="primary">
-                Book a pipeline review
+                Book a free pipeline review
               </Button>
-              <Button href="#works" variant="outline" icon={false}>
-                See our work
-              </Button>
+              {/* The lead magnet: for visitors not ready to book a call yet */}
+
             </motion.div>
+
+            <motion.p {...rise(0.3)} className="mt-5 text-[14px] text-muted">
+              30-point checklist, results in about 10 minutes.{" "}
+              <Link href="/work" className="font-semibold text-text underline-offset-4 hover:underline">
+                Or see client results
+              </Link>
+            </motion.p>
           </div>
 
           {/* ── Orbit ────────────────────────────────────────────── */}

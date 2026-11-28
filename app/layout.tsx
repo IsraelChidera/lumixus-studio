@@ -8,7 +8,7 @@ import FloatingButton from "./components/FloatingButton";
 import CustomCursor from "./components/CustomCursor";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
-import { SITE_URL, SITE_TITLE, SITE_DESCRIPTION } from "./lib/site";
+import { SITE_URL, SITE_TITLE, SITE_DESCRIPTION, BUSINESS } from "./lib/site";
 import { faqs } from "./lib/faqs";
 
 export const metadata: Metadata = {
@@ -128,13 +128,21 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  // ── Schema: Organization ──────────────────────────────────────────────────
+  // ── Schema: Organization + ProfessionalService ─────────────────────────────
+  // One entity for the business, built from BUSINESS in lib/site.ts so the
+  // schema, the footer and the Google Business Profile all state the same
+  // name, phone and location. Empty fields are left out, never guessed.
+  const address = Object.fromEntries(
+    Object.entries(BUSINESS.address).filter(([, value]) => Boolean(value))
+  );
+  const hasLocality = Boolean(BUSINESS.address.addressLocality);
   const organizationSchema = {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": ["Organization", "ProfessionalService"],
     "@id": `${SITE_URL}/#organization`,
-    name: "Lumixus Studio",
+    name: BUSINESS.name,
     alternateName: "Lumixus",
+    ...(BUSINESS.legalName ? { legalName: BUSINESS.legalName } : {}),
     url: SITE_URL,
     logo: {
       "@type": "ImageObject",
@@ -142,15 +150,40 @@ export default function RootLayout({
       width: 300,
       height: 60
     },
-    description:
-      SITE_DESCRIPTION,
-    foundingDate: "2022",
-    email: "lumixusstudio@gmail.com",
+    image: `${SITE_URL}/og-image.png`,
+    description: SITE_DESCRIPTION,
+    slogan: "Digital growth systems for B2B service businesses",
+    foundingDate: BUSINESS.foundingDate,
+    founder: { "@type": "Person", name: BUSINESS.founder },
+    email: BUSINESS.email,
+    ...(BUSINESS.telephone ? { telephone: BUSINESS.telephone } : {}),
+    ...(hasLocality && { address: { "@type": "PostalAddress", ...address } }),
+    areaServed: BUSINESS.areaServed.map((name) =>
+      name === "Worldwide" ? name : { "@type": "Country", name }
+    ),
+    ...(BUSINESS.openingHours.length > 0 && {
+      openingHoursSpecification: BUSINESS.openingHours.map((h) => ({
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: h.days,
+        opens: h.opens,
+        closes: h.closes
+      }))
+    }),
+    ...(BUSINESS.googleBusinessProfileUrl ? { hasMap: BUSINESS.googleBusinessProfileUrl } : {}),
+    knowsAbout: [
+      "B2B lead generation",
+      "Conversion rate optimisation",
+      "Website design and development",
+      "Search engine optimisation",
+      "Marketing automation",
+      "Positioning and messaging"
+    ],
     contactPoint: {
       "@type": "ContactPoint",
-      email: "lumixusstudio@gmail.com",
-      contactType: "customer service",
-      areaServed: "Worldwide",
+      email: BUSINESS.email,
+      ...(BUSINESS.telephone ? { telephone: BUSINESS.telephone } : {}),
+      contactType: "sales",
+      areaServed: BUSINESS.areaServed,
       availableLanguage: "en"
     },
     makesOffer: [
@@ -159,6 +192,7 @@ export default function RootLayout({
         itemOffered: {
           "@type": "Service",
           name: "Pipeline Audit",
+          serviceType: "Website and marketing audit",
           description: "A structured review of a business's positioning, website, content and enquiry handling, with a prioritised action plan."
         }
       },
@@ -167,6 +201,7 @@ export default function RootLayout({
         itemOffered: {
           "@type": "Service",
           name: "Client Acquisition System",
+          serviceType: "Conversion-focused website and lead generation system",
           description: "Messaging, a conversion-focused website, case-study pages, qualifying enquiry forms, CRM, tracking and follow-up automation."
         }
       },
@@ -175,13 +210,14 @@ export default function RootLayout({
         itemOffered: {
           "@type": "Service",
           name: "Pipeline Growth Retainer",
+          serviceType: "SEO, content and marketing retainer",
           description: "Ongoing authority content, SEO, email nurture and monthly pipeline reporting."
         }
       }
     ],
     sameAs: [
-      "https://www.instagram.com/lumixus.studio/",
-      "https://www.facebook.com/profile.php?id=61563258786419"
+      ...BUSINESS.sameAs,
+      ...(BUSINESS.googleBusinessProfileUrl ? [BUSINESS.googleBusinessProfileUrl] : [])
     ]
   };
 

@@ -317,10 +317,13 @@ const Works = () => {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between mt-16 pt-8 border-t border-border gap-5">
           <p className="text-muted text-sm max-w-md">
             Results marked client-reported were shared with us by the client
-            from their own data.
+            from their own data.{" "}
+            <Link href="/work" className="font-semibold text-primary underline-offset-4 hover:underline">
+              See the before-and-after for each project
+            </Link>
           </p>
           <Button href="#contact" variant="primary">
-            Book a pipeline review
+            Book a free pipeline review
           </Button>
         </div>
       </Container>

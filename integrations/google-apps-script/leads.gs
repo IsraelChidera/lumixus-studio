@@ -4,7 +4,8 @@
  * What it does for every website enquiry:
  *   1. Adds a row to the "Leads" tab (your simple CRM: status, next action, value).
  *   2. Emails you an alert straight away, with reply-to set to the prospect.
- *   3. Sends the prospect a short auto-reply with your booking link.
+ *   3. Sends the prospect a short auto-reply with your booking link (checklist
+ *      leads get their score and gaps instead).
  * Plus, every weekday morning, it emails you any lead still marked "New"
  * after 24 hours, so nobody waits.
  *
@@ -34,7 +35,10 @@ const STATUSES = ['New', 'Contacted', 'Call booked', 'Proposal sent', 'Won', 'Lo
 const HEADERS = [
   'Received', 'Lead ID', 'Status', 'Name', 'Email', 'Phone', 'Company', 'Website',
   'Service', 'Budget', 'Timeline', 'Message', 'Next action', 'Follow-up date',
-  'Deal value', 'Notes', 'Page', 'Referrer', 'UTM'
+  'Deal value', 'Notes', 'Page', 'Referrer', 'UTM',
+  // Added for the /checklist lead magnet. New columns go last so existing
+  // sheets keep their layout; add the two headers by hand on an old sheet.
+  'Source', 'Checklist score'
 ];
 
 // ── Web app entry point ──────────────────────────────────────────────────────
@@ -77,7 +81,9 @@ function doPost(e) {
         'Notes': '',
         'Page': data.page || '',
         'Referrer': data.referrer || '',
-        'UTM': data.utm || ''
+        'UTM': data.utm || '',
+        'Source': data.source || 'contact',
+        'Checklist score': data.checklist ? data.checklist.score + '/' + data.checklist.total + ' (' + data.checklist.band + ')' : ''
       };
       // Prefix values that start with = + - @ so they're stored as text, not formulas.
       sheet.appendRow(HEADERS.map(function (h) { return safeCell_(row[h]); }));
@@ -88,11 +94,20 @@ function doPost(e) {
     // Email failures must not lose the lead — it's already in the sheet.
     try { notifyOwner_(data); } catch (err) { console.error('notify failed', err); }
     let autoReplied = false;
+    const isChecklist = data.source === 'checklist' && data.checklist;
     if (SEND_AUTO_REPLY) {
-      try { autoReply_(data); autoReplied = true; } catch (err) { console.error('auto-reply failed', err); }
+      try {
+        if (isChecklist) checklistReply_(data); else autoReply_(data);
+        autoReplied = true;
+      } catch (err) { console.error('auto-reply failed', err); }
     }
 
-    return respond_({ ok: true, leadId: data.leadId || '', autoReply: autoReplied });
+    return respond_({
+      ok: true,
+      leadId: data.leadId || '',
+      autoReply: autoReplied,
+      autoReplyKind: autoReplied && isChecklist ? 'checklist' : ''
+    });
   } catch (err) {
     console.error(err);
     return respond_({ ok: false, error: String(err) });
@@ -248,6 +263,34 @@ function autoReply_(d) {
       '<p>Hi ' + esc_(first) + ',</p>' +
       '<p>Thanks for getting in touch with Lumixus Studio. Your message has reached us, and we\'ll reply personally within one business day.</p>' +
       '<p>If you\'d rather talk it through now, you can pick a time for a 30-minute pipeline review here:</p>' +
+      '<p><a href="' + BOOKING_URL + '" style="display:inline-block;background:#3600ff;color:#ffffff;text-decoration:none;padding:12px 20px;border-radius:999px;font-weight:bold">Book a pipeline review</a></p>' +
+      '<p>Speak soon,<br>Lumixus Studio</p>' +
+      '</div>'
+  });
+}
+
+// Sends a checklist lead their score, area by area, and the gaps to fix first.
+function checklistReply_(d) {
+  const first = String(d.fullName || '').split(' ')[0] || 'there';
+  const c = d.checklist;
+  const areas = (c.areas || []).map(function (a) {
+    return '<tr><td style="padding:4px 16px 4px 0">' + esc_(a.title) + '</td><td style="padding:4px 0;font-weight:bold">' + a.score + '/' + a.max + '</td></tr>';
+  }).join('');
+  const gaps = (c.gaps || []).map(function (g) { return '<li style="margin:0 0 6px">' + esc_(g) + '</li>'; }).join('');
+  MailApp.sendEmail({
+    to: d.email,
+    name: FROM_NAME,
+    replyTo: NOTIFY_EMAIL,
+    subject: 'Your digital presence score: ' + c.score + '/' + c.total,
+    htmlBody:
+      '<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#0b0d17;max-width:560px">' +
+      '<p>Hi ' + esc_(first) + ',</p>' +
+      '<p>Here are your results from the B2B Digital Presence Checklist.</p>' +
+      '<p style="font-size:22px;font-weight:bold;margin:16px 0 4px">' + c.score + '/' + c.total + ' · ' + esc_(c.band) + '</p>' +
+      '<table style="border-collapse:collapse;margin:12px 0 20px">' + areas + '</table>' +
+      (gaps ? '<p><strong>Where to start:</strong></p><ul style="padding-left:18px">' + gaps + '</ul>' : '') +
+      '<p>We\'ll look through your answers and reply personally within one business day with the first fixes we\'d make.</p>' +
+      '<p>Want to talk it through sooner? Pick a time for a free 30-minute pipeline review:</p>' +
       '<p><a href="' + BOOKING_URL + '" style="display:inline-block;background:#3600ff;color:#ffffff;text-decoration:none;padding:12px 20px;border-radius:999px;font-weight:bold">Book a pipeline review</a></p>' +
       '<p>Speak soon,<br>Lumixus Studio</p>' +
       '</div>'

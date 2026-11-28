@@ -9,6 +9,13 @@ import { MdMarkEmailRead } from "react-icons/md";
 import Cal, { getCalApi } from "@calcom/embed-react";
 import { useEffect } from "react";
 import Link from "next/link";
+import { BUSINESS } from "@/app/lib/site";
+
+// Shown as text so visitors and Google see the same contact details as the
+// Google Business Profile. Empty fields in BUSINESS are skipped.
+const location = [BUSINESS.address.addressLocality, BUSINESS.address.addressRegion]
+  .filter(Boolean)
+  .join(", ");
 
 const Footer = () => {
   useEffect(() => {
@@ -67,6 +74,22 @@ const Footer = () => {
             <p className="text-sm text-muted leading-relaxed max-w-xs">
               We build digital growth systems for B2B service businesses: positioning, website, content, SEO and follow-up that turn your digital presence into a consistent source of leads and customers.
             </p>
+            <address className="not-italic mt-5 space-y-1 text-sm text-muted">
+              <p className="font-semibold text-text">{BUSINESS.name}</p>
+              {location && <p>{location}</p>}
+              <p>
+                <a href={`mailto:${BUSINESS.email}`} className="hover:text-primary transition-colors">
+                  {BUSINESS.email}
+                </a>
+              </p>
+              {BUSINESS.telephone && (
+                <p>
+                  <a href={`tel:${BUSINESS.telephone.replace(/\s+/g, "")}`} className="hover:text-primary transition-colors">
+                    {BUSINESS.telephone}
+                  </a>
+                </p>
+              )}
+            </address>
             <div className="flex items-center gap-3 mt-6">
               <Link
                 href="mailto:lumixusstudio@gmail.com"
@@ -99,8 +122,9 @@ const Footer = () => {
               {[
                 { label: "Home", href: "/" },
                 { label: "Services", href: "/#services" },
-                { label: "Work", href: "/#works" },
+                { label: "Client work", href: "/work" },
                 { label: "Process", href: "/#process" },
+                { label: "Free checklist", href: "/checklist" },
                 { label: "Journal", href: "/resources" }
               ].map((link) => (
                 <li key={link.href}>

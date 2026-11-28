@@ -6,5 +6,6 @@
 export type ProjectScreens = { desktop?: string; mobile?: string };
 
 export const screens: Record<string, ProjectScreens> = {
-  clwcf: { desktop: "/work/clwcf.jpg" },
+  "clwcf": { desktop: "/work/clwcf.jpg" },
+  "werunam": { desktop: "/work/werunam.jpg", mobile: "/work/werunam-mobile.jpg" },
 };

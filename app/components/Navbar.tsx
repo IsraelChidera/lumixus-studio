@@ -14,8 +14,9 @@ import { MdArrowOutward } from "react-icons/md";
 
 const navLinks = [
   { label: "Services", href: "/#services" },
-  { label: "Work", href: "/#works" },
+  { label: "Work", href: "/work" },
   { label: "Process", href: "/#process" },
+  { label: "Free checklist", href: "/checklist" },
   { label: "Journal", href: "/resources" }
 ];
 
@@ -76,7 +77,7 @@ const Navbar = () => {
 
           {/* Desktop CTA */}
           <Link
-            href="#contact"
+            href="/#contact"
             className="hidden lg:inline-flex items-center gap-2 bg-white hover:bg-white/90 text-dark text-[13px] font-semibold pl-5 pr-4 py-2.5 rounded-full transition-colors"
           >
             Let&apos;s talk
@@ -172,7 +173,7 @@ const Navbar = () => {
                   className="mt-8"
                 >
                   <Link
-                    href="#contact"
+                    href="/#contact"
                     onClick={() => setMobileOpen(false)}
                     className="w-full flex items-center justify-center gap-2 bg-primary hover:bg-secondary text-white font-semibold py-4 rounded-full text-base transition-colors"
                   >
@@ -189,7 +190,7 @@ const Navbar = () => {
                 className="px-6 pb-8 pt-5 border-t border-white/[0.07]"
               >
                 <p className="text-[11px] text-white/45 tracking-[0.12em] uppercase font-medium mb-5">
-                  B2B Client Acquisition Studio
+                  Digital growth systems for B2B service businesses
                 </p>
                 <div className="flex items-center gap-3">
                   <Link

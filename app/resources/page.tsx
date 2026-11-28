@@ -46,7 +46,7 @@ const resources = [
     tag: "Free Consultation",
     title: "Book a Discovery Call",
     description:
-      "We help businesses and entrepreneurs launch stunning, high-converting websites in 7 days or less. Starting fresh or rebranding - our proven process covers strategy, copy, design, and development without the long wait.",
+      "A free 30-minute pipeline review: how your business wins clients today, where enquiries drop off, and the first fixes we would make. No pitch deck, and if we are not the right fit we will say so.",
     image: "/resouce2.png",
     cta: "Book Free Call",
     href: "https://cal.com/lumixus-studio/30min?overlayCalendar=true",
@@ -102,6 +102,28 @@ const page = () => {
       {/* Resources grid */}
       <section className="py-20">
         <Container>
+          {/* Featured: the checklist lead magnet */}
+          <Link
+            href="/checklist"
+            className="group max-w-5xl mx-auto mb-7 grid md:grid-cols-[minmax(0,1fr)_auto] gap-6 items-center rounded-2xl bg-dark p-8 sm:p-10 relative overflow-hidden"
+          >
+            <div className="absolute -right-20 -top-20 w-72 h-72 rounded-full bg-primary/30 blur-3xl pointer-events-none" />
+            <div className="relative">
+              <span className="inline-flex text-xs font-semibold text-[#a7a9ff] mb-3">Free tool · about 10 minutes</span>
+              <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight leading-snug">
+                The B2B Digital Presence Checklist
+              </h2>
+              <p className="mt-3 text-white/60 text-[15px] leading-relaxed max-w-xl">
+                30 yes-or-no checks across your message, website, proof, Google visibility, follow-up and measurement.
+                See your score instantly and which gap to close first.
+              </p>
+            </div>
+            <span className="relative inline-flex items-center justify-center gap-2 bg-primary group-hover:bg-secondary text-white font-semibold py-3.5 px-6 rounded-full text-sm transition-colors whitespace-nowrap">
+              Score your website
+              <MdArrowOutward className="text-base" />
+            </span>
+          </Link>
+
           <div className="grid md:grid-cols-2 gap-7 max-w-5xl mx-auto">
             {resources.map((resource) => (
               <div
