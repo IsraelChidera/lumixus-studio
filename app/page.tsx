@@ -9,6 +9,10 @@ import WhyLumixus from "./components/Pricing";
 import Testimonial from "./components/Testimonial";
 import Faq from "./components/Faq";
 import Contact from "./components/BookACall";
+import LeadMagnet from "./components/LeadMagnet";
+import ScrollFX from "./components/ScrollFX";
+import Results from "./components/Results";
+import Founder from "./components/Founder";
 import { SITE_URL, SITE_TITLE, SITE_DESCRIPTION } from "./lib/site";
 
 export const metadata: Metadata = {
@@ -27,35 +31,47 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <main>
-      {/* 1. Hero - dark, editorial, typography-led */}
+    <main className="bg-ink text-fog">
+      {/* Scroll choreography for the data-reveal / data-draw / data-parallax hooks below */}
+      <ScrollFX />
+
+      {/* Hero: typed eyebrow, two-tone headline, lead magnet first */}
       <Hero />
 
-      {/* 2. Social Proof - marquee of client names */}
+      {/* Social proof: marquee of client names */}
       <StartProject />
 
-      {/* 3. Problems - the pain points our buyers recognise */}
+      {/* 01 The problem buyers recognise */}
       <Problems />
 
-      {/* 4. Services - the three productized offers */}
+      {/* 02 The three productized offers */}
       <Services />
 
-      {/* 5. Portfolio - large image-led tiles */}
+      {/* 03 Selected work: the flagship case studies */}
       <Works />
 
-      {/* 6. Process - connected editorial story */}
+      {/* Client-reported numbers, full bleed: the page's change of pace */}
+      <Results />
+
+      {/* 04 How we work: the cycle with steps in the corners */}
       <Process />
 
-      {/* 7. Why Lumixus - differentiation */}
+      {/* The person behind the system */}
+      <Founder />
+
+      {/* 05 Free tool: the PageLens audit */}
+      <LeadMagnet />
+
+      {/* 06 Why Lumixus: comparison */}
       <WhyLumixus />
 
-      {/* 8. Testimonials - single featured quote */}
+      {/* 07 Clients in their words */}
       <Testimonial />
 
-      {/* 9. FAQ - plain editorial list */}
+      {/* 08 FAQ */}
       <Faq />
 
-      {/* 10. Contact - dramatic CTA + form, dark full-width */}
+      {/* 09 Contact: form and booking */}
       <Contact />
     </main>
   );

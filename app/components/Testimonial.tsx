@@ -1,13 +1,24 @@
 import Container from "@/app/components/Elements/Container";
+import { SectionLabel } from "@/app/components/Elements/Editorial";
 
-const testimonials = [
+// `result` is only set where the client gave a specific, measured outcome.
+// Vague lines ("grew significantly") read as filler to a careful buyer, so
+// they're left out rather than shown.
+type Quote = {
+  quote: string;
+  name: string;
+  role: string;
+  company: string;
+  result?: string;
+};
+
+const testimonials: Quote[] = [
   {
     quote:
       "Lumixus went beyond building a website. They collaborated on SEO, social media, and ongoing performance analysis. They think like a partner, not a vendor.",
     name: "William Oharisi",
     role: "CEO",
     company: "Ayuda Content",
-    result: "Inbound interest grew significantly after launch",
   },
   {
     quote:
@@ -15,7 +26,6 @@ const testimonials = [
     name: "Glory Ebere",
     role: "Founder",
     company: "Connectivia",
-    result: "Stronger brand recognition across the industry",
   },
   {
     quote:
@@ -23,7 +33,6 @@ const testimonials = [
     name: "James Oladele",
     role: "Co-Founder",
     company: "Nexo Tech",
-    result: "Conversion rate improved measurably",
   },
   {
     quote:
@@ -31,7 +40,7 @@ const testimonials = [
     name: "Mr. Nebolisa",
     role: "Managing Director",
     company: "NAJEC FMCG",
-    result: "New partner onboarding time cut by 40%",
+    result: "Retail partner onboarding time down 40% (client-reported)",
   },
 ];
 
@@ -43,68 +52,60 @@ const initials = (name: string) =>
     .slice(0, 2)
     .join("");
 
-const Person = ({ t, light = false }: { t: (typeof testimonials)[number]; light?: boolean }) => (
-  <figcaption className="flex items-center gap-3">
-    <span
-      className={`w-10 h-10 rounded-full flex items-center justify-center text-[13px] font-bold flex-shrink-0 ${
-        light ? "bg-white/10 text-white" : "bg-primary/[0.08] text-primary"
-      }`}
-      aria-hidden="true"
-    >
-      {initials(t.name)}
-    </span>
-    <span>
-      <span className={`block text-[15px] font-semibold ${light ? "text-white" : "text-text"}`}>{t.name}</span>
-      <span className={`block text-[13px] ${light ? "text-white/55" : "text-muted"}`}>
-        {t.role}, {t.company}
-      </span>
-    </span>
-  </figcaption>
-);
-
 const Testimonial = () => {
   const [featured, ...rest] = testimonials;
 
   return (
-    <section id="testimonials" className="py-24 sm:py-32 bg-surface">
+    <section id="testimonials" className="cv-auto py-24 sm:py-36 bg-ink">
       <Container>
-        <h2
-          className="font-bold text-text max-w-2xl mb-14 sm:mb-16"
-          style={{ fontSize: "clamp(34px, 5vw, 64px)", letterSpacing: "-0.035em", lineHeight: 1.02 }}
-        >
-          What clients say after launch.
-        </h2>
+        <SectionLabel index="07" label="Clients" caption="In their words." />
 
-        <div className="grid lg:grid-cols-12 gap-5">
-          <figure className="lg:col-span-7 rounded-[28px] bg-dark p-8 sm:p-12 flex flex-col justify-between relative overflow-hidden">
-            <div
-              className="absolute -right-24 -bottom-24 w-[420px] h-[420px] rounded-full bg-primary/25 blur-[100px] pointer-events-none"
+        {/* The featured quote in full, set in the serif voice */}
+        <figure className="mt-14 sm:mt-20 max-w-5xl">
+          <blockquote
+            className="font-serif text-fog tracking-[-0.015em]"
+            style={{ fontSize: "clamp(28px, 3.6vw, 54px)", lineHeight: 1.1 }}
+            data-reveal
+          >
+            <span className="text-lilac">&ldquo;</span>
+            Lumixus went beyond building a website. They collaborated on SEO, social media, and ongoing performance
+            analysis. <span className="italic text-white/55">They think like a partner, not a vendor.</span>
+            <span className="text-lilac">&rdquo;</span>
+          </blockquote>
+          <figcaption className="mt-10 flex items-center gap-3" data-reveal>
+            <span
+              className="w-11 h-11 rounded-full bg-primary/20 ring-1 ring-lilac/30 flex items-center justify-center text-[13px] font-bold text-fog"
               aria-hidden="true"
-            />
-            <blockquote
-              className="relative text-white font-bold tracking-[-0.025em]"
-              style={{ fontSize: "clamp(24px, 2.6vw, 36px)", lineHeight: 1.22 }}
             >
-              &ldquo;{featured.quote}&rdquo;
-            </blockquote>
-            <div className="relative mt-12 flex flex-wrap items-end justify-between gap-6">
-              <Person t={featured} light />
-              <p className="text-[13px] font-medium text-[#a7a9ff]">{featured.result}</p>
-            </div>
-          </figure>
+              {initials(featured.name)}
+            </span>
+            <span>
+              <span className="block text-[15px] font-semibold text-fog">{featured.name}</span>
+              <span className="block font-mono text-[11px] uppercase tracking-wider text-white/40">
+                {featured.role}, {featured.company}
+              </span>
+            </span>
+          </figcaption>
+        </figure>
 
-          <div className="lg:col-span-5 grid gap-5">
-            {rest.map((t) => (
-              <figure key={t.name} className="rounded-[24px] bg-white ring-1 ring-border p-7 flex flex-col justify-between">
-                <blockquote className="text-text/85 text-[15px] leading-relaxed">&ldquo;{t.quote}&rdquo;</blockquote>
-                <div className="mt-6 flex flex-wrap items-end justify-between gap-3">
-                  <Person t={t} />
-                  <p className="text-[12px] font-medium text-primary">{t.result}</p>
-                </div>
-              </figure>
-            ))}
-          </div>
-        </div>
+        <ul className="mt-20 sm:mt-28 border-t border-white/10" data-stagger>
+          {rest.map((t) => (
+            <li
+              key={t.name}
+              data-stagger-item
+              className="grid md:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] gap-6 md:gap-16 py-9 border-b border-white/10"
+            >
+              <blockquote className="text-[17px] sm:text-[19px] text-white/75 leading-relaxed">&ldquo;{t.quote}&rdquo;</blockquote>
+              <div className="md:text-right">
+                <p className="text-[15px] font-semibold text-fog">{t.name}</p>
+                <p className="font-mono text-[11px] uppercase tracking-wider text-white/40 mt-1">
+                  {t.role}, {t.company}
+                </p>
+                {t.result && <p className="mt-4 text-[13px] text-lilac">{t.result}</p>}
+              </div>
+            </li>
+          ))}
+        </ul>
       </Container>
     </section>
   );

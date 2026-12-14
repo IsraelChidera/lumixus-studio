@@ -1,12 +1,9 @@
-"use client";
-
-import { useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { MdArrowOutward } from "react-icons/md";
 import Container from "@/app/components/Elements/Container";
-import Button from "@/app/components/Elements/Button";
-import { projects, type Project } from "@/app/lib/projects";
+import { BracketLink, SectionLabel, TwoTone } from "@/app/components/Elements/Editorial";
+import { projects, visibleResults, type Project } from "@/app/lib/projects";
 import { screens } from "@/app/lib/screens";
 
 const hostOf = (url?: string) => {
@@ -74,7 +71,7 @@ const BrowserFrame = ({ host, children }: { host: string; children: ReactNode })
  * A project's live site on its brand tint: desktop in a browser window, with
  * the phone view overlapping when a mobile capture exists.
  */
-const Showcase = ({ project, priority = false }: { project: Project; priority?: boolean }) => {
+export const Showcase = ({ project, priority = false }: { project: Project; priority?: boolean }) => {
   const host = hostOf(project.link);
   const shot = screens[project.slug];
   const desktop = shot?.desktop ?? (project.imageStyle === "mockup" ? undefined : project.image);
@@ -142,193 +139,75 @@ const Showcase = ({ project, priority = false }: { project: Project; priority?: 
   );
 };
 
-const Source = ({ project }: { project: Project }) => (
-  <span
-    className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
-      project.kind === "in-house" ? "bg-[#fbe9dc] text-[#a3480a]" : "bg-surface text-muted"
-    }`}
-  >
-    {project.highlightSource}
-  </span>
-);
+// The four strongest projects: the three flagships, then the next in line.
+const featured = [...projects.filter((p) => p.flagship), ...projects.filter((p) => !p.flagship)].slice(0, 4);
 
-const Works = () => {
-  const [active, setActive] = useState(0);
-  const current = projects[active];
+const Works = () => (
+  <section id="works" className="cv-auto py-24 sm:py-36 bg-ink">
+    <Container>
+      <SectionLabel index="03" label="Selected work" caption="Before. After. Evidence." />
 
-  return (
-    <section id="works" className="py-24 sm:py-32 bg-white">
-      <Container>
-        {/* ── Header ─────────────────────────────────────────────── */}
-        <div className="grid lg:grid-cols-[1fr_380px] gap-6 lg:gap-16 items-end mb-14 sm:mb-20">
-          <h2
-            className="font-bold text-text"
-            style={{ fontSize: "clamp(36px, 5.4vw, 72px)", letterSpacing: "-0.035em", lineHeight: 1 }}
-          >
-            Work that brings
-            <br className="hidden sm:block" /> in business.
-          </h2>
-          <p className="text-muted text-[16px] leading-relaxed">
-            Websites and growth systems built to do one job: turn attention
-            into enquiries, donations and sales.
-          </p>
-        </div>
+      <div className="mt-14 sm:mt-20 grid lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] gap-8 lg:gap-20 items-end mb-14 sm:mb-20">
+        <TwoTone lead="Work that brings in business." turn="Not just nicer websites." />
+        <p className="text-white/55 text-[17px] leading-relaxed max-w-md" data-reveal>
+          Each project started with a business problem and ends with something you can check: a live site, an
+          archived before, or a result the client shared from their own data.
+        </p>
+      </div>
 
-        {/* ── Desktop: index + sticky preview ───────────────────── */}
-        <div className="hidden lg:grid grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-14 xl:gap-20 items-start">
-          <ul className="border-t border-border">
-            {projects.map((project, i) => {
-              const isActive = i === active;
-              return (
-                <li key={project.slug} className="border-b border-border">
-                  <Link
-                    href={`/work/${project.slug}`}
-                    onMouseEnter={() => setActive(i)}
-                    onFocus={() => setActive(i)}
-                    aria-current={isActive ? "true" : undefined}
-                    className="group relative block py-7 pl-6 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 rounded-lg"
-                  >
-                    <span
-                      className={`absolute left-0 top-7 bottom-7 w-[3px] rounded-full bg-primary transition-transform duration-300 origin-top ${
-                        isActive ? "scale-y-100" : "scale-y-0"
-                      }`}
-                      aria-hidden="true"
-                    />
-                    <span className="flex items-center gap-3 text-[13px] text-muted">
-                      {project.sector}
-                      {project.kind === "in-house" && (
-                        <span className="rounded-full bg-[#fbe9dc] text-[#a3480a] px-2 py-0.5 text-[11px] font-semibold">
-                          Our product
-                        </span>
-                      )}
-                    </span>
-                    <span className="mt-1.5 flex items-center justify-between gap-6">
-                      <span
-                        className={`font-bold transition-colors duration-300 ${
-                          isActive ? "text-text" : "text-text/25 group-hover:text-text/60"
-                        }`}
-                        style={{ fontSize: "clamp(28px, 3vw, 44px)", letterSpacing: "-0.03em", lineHeight: 1.05 }}
-                      >
-                        {project.name}
-                      </span>
-                      <span
-                        className={`flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 ${
-                          isActive ? "bg-primary text-white" : "bg-surface text-muted opacity-0"
-                        }`}
-                        aria-hidden="true"
-                      >
-                        <MdArrowOutward />
-                      </span>
-                    </span>
-                    {/* The result opens under the active project */}
-                    <span
-                      className={`grid transition-[grid-template-rows,opacity] duration-300 ${
-                        isActive ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
-                      }`}
-                    >
-                      <span className="overflow-hidden">
-                        <span className="block pt-3 text-[15px] text-text/70 leading-relaxed max-w-md">
-                          {project.tagline}
-                        </span>
-                      </span>
-                    </span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-
-          <div className="sticky top-28">
-            <div
-              className="relative aspect-[4/3] rounded-[32px] overflow-hidden transition-colors duration-500"
-              style={{ backgroundColor: current.tint }}
-            >
-              {projects.map((project, i) => (
+      <ul className="grid md:grid-cols-2 gap-x-6 gap-y-14 sm:gap-y-20" data-stagger>
+        {featured.map((project, i) => {
+          const lead = visibleResults(project.results)[0];
+          return (
+            <li key={project.slug} data-stagger-item>
+              <Link href={`/work/${project.slug}`} className="group block focus:outline-none" data-cursor="View case">
                 <div
-                  key={project.slug}
-                  className={`absolute inset-0 transition-[opacity,transform] duration-500 ease-out ${
-                    i === active ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3 pointer-events-none"
-                  }`}
-                  aria-hidden={i !== active}
-                >
-                  <Showcase project={project} priority={i === 0} />
-                </div>
-              ))}
-
-            </div>
-
-            {/* Result for the selected project */}
-            <div className="mt-5 flex items-end justify-between gap-6 px-1">
-              <div className="min-w-0">
-                <Source project={current} />
-                <p className="mt-2 text-text font-bold text-[20px] leading-snug tracking-tight">
-                  {current.highlight}
-                </p>
-              </div>
-              <Link
-                href={`/work/${current.slug}`}
-                className="flex-shrink-0 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline underline-offset-4 whitespace-nowrap"
-              >
-                Read the case study <MdArrowOutward />
-              </Link>
-            </div>
-          </div>
-        </div>
-
-        {/* ── Mobile & tablet: stacked cases ─────────────────────── */}
-        <ul className="lg:hidden space-y-12">
-          {projects.map((project, i) => (
-            <li key={project.slug}>
-              <Link href={`/work/${project.slug}`} className="group block focus:outline-none">
-                <div
-                  className="relative aspect-[4/3] rounded-3xl overflow-hidden group-focus-visible:ring-2 group-focus-visible:ring-primary/40"
+                  className="relative aspect-[4/3] rounded-[20px] overflow-hidden ring-1 ring-white/10 group-focus-visible:ring-2 group-focus-visible:ring-lilac"
                   style={{ backgroundColor: project.tint }}
                 >
-                  <Showcase project={project} priority={i === 0} />
+                  {/* Oversized inner layer so the parallax drift never shows an edge */}
+                  <div className="absolute inset-[-6%]" data-parallax="0.08">
+                    <div className="absolute inset-[6%] transition-transform duration-700 ease-out group-hover:scale-[1.03]">
+                      <Showcase project={project} priority={i < 2} />
+                    </div>
+                  </div>
                 </div>
-                <div className="mt-5 flex items-center gap-3 text-[13px] text-muted">
-                  {project.sector}
-                  {project.kind === "in-house" && (
-                    <span className="rounded-full bg-[#fbe9dc] text-[#a3480a] px-2 py-0.5 text-[11px] font-semibold">
-                      Our product
+
+                <div className="mt-6 flex items-start justify-between gap-6">
+                  <div className="min-w-0">
+                    <h3 className="text-[24px] sm:text-[28px] font-medium text-fog tracking-[-0.03em] leading-tight">
+                      {project.name}
+                    </h3>
+                    <p className="mt-2 text-[16px] text-white/50 leading-relaxed max-w-md">{project.tagline}</p>
+                  </div>
+                  <p className="flex-shrink-0 pt-2 font-mono text-[11px] uppercase tracking-[0.18em] text-white/40 text-right">
+                    {project.kind === "in-house" ? "Our product" : project.sector}
+                    <span className="ml-1.5 inline-block transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true">
+                      ↗
                     </span>
-                  )}
+                  </p>
                 </div>
-                <div className="mt-1 flex items-center justify-between gap-4">
-                  <h3 className="font-bold text-text text-[28px] sm:text-[34px] tracking-[-0.03em] leading-tight">
-                    {project.name}
-                  </h3>
-                  <span className="flex-shrink-0 w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center" aria-hidden="true">
-                    <MdArrowOutward />
-                  </span>
-                </div>
-                <p className="mt-2 text-text/80 text-[16px] font-semibold leading-snug">
-                  {project.highlight}
-                </p>
-                <div className="mt-2">
-                  <Source project={project} />
-                </div>
+
+                {lead && (
+                  <p className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[15px]">
+                    <span className="font-semibold text-fog">{project.highlight}</span>
+                    <span className="font-mono text-[11px] uppercase tracking-wider text-lilac/80">{project.highlightSource}</span>
+                  </p>
+                )}
               </Link>
             </li>
-          ))}
-        </ul>
+          );
+        })}
+      </ul>
 
-        {/* ── Footer row ─────────────────────────────────────────── */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between mt-16 pt-8 border-t border-border gap-5">
-          <p className="text-muted text-sm max-w-md">
-            Results marked client-reported were shared with us by the client
-            from their own data.{" "}
-            <Link href="/work" className="font-semibold text-primary underline-offset-4 hover:underline">
-              See the before-and-after for each project
-            </Link>
-          </p>
-          <Button href="#contact" variant="primary">
-            Book a free pipeline review
-          </Button>
-        </div>
-      </Container>
-    </section>
-  );
-};
+      <div className="mt-16 sm:mt-20 pt-8 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+        <p className="text-white/45 text-sm max-w-md">
+          Results marked client-reported were shared with us by the client from their own data.
+        </p>
+        <BracketLink href="/work">See every project, before and after</BracketLink>
+      </div>
+    </Container>
+  </section>
+);
 
 export default Works;

@@ -11,6 +11,9 @@ export const SITE_DESCRIPTION =
 
 export const BOOKING_URL = "https://cal.com/lumixus-studio/30min";
 
+/** PageLens, the free website audit. Takes the site to scan as ?url= */
+export const PAGELENS_URL = "https://pagelens.lumixus-studio.com/";
+
 // ── Business details (NAP) ──────────────────────────────────────────────────
 // These must match the Google Business Profile character for character:
 // Google cross-checks the name, phone and location on the website, in the

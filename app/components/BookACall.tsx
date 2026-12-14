@@ -2,11 +2,11 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { MdArrowOutward } from "react-icons/md";
-import { motion } from "motion/react";
 import * as yup from "yup";
 import { Controller, useForm, type Resolver } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import Container from "@/app/components/Elements/Container";
+import { SectionLabel, TwoTone } from "@/app/components/Elements/Editorial";
 import Select from "@/app/components/Elements/Select";
 import { BOOKING_URL } from "@/app/lib/site";
 import {
@@ -160,25 +160,18 @@ const BookACall = () => {
     ) : null;
 
   return (
-    <section id="contact" className="relative py-24 sm:py-32 bg-dark overflow-hidden">
+    <section id="contact" className="cv-auto relative py-24 sm:py-36 bg-ink overflow-hidden">
       <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/10 rounded-full blur-[160px] pointer-events-none" />
 
       <Container className="relative z-10">
         {/* ── Headline ─────────────────────────────────────────────── */}
-        <h2
-          className="font-bold text-white max-w-4xl mb-16"
-          style={{ fontSize: "clamp(38px, 6vw, 84px)", letterSpacing: "-0.04em", lineHeight: 1 }}
-        >
-          Let&apos;s build your next client pipeline.
-        </h2>
+        <SectionLabel index="09" label="Contact" caption="We reply within one business day." />
 
-        <motion.div
-          initial={{ y: 40, opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.55, ease: "easeOut" }}
-          viewport={{ once: true }}
-          className="grid lg:grid-cols-5 gap-16 items-start"
-        >
+        <div className="mt-14 sm:mt-20 mb-14 sm:mb-16">
+          <TwoTone lead="Got a leaky pipeline?" turn="Let's make it predictable." size="clamp(34px, 4.6vw, 64px)" />
+        </div>
+
+        <div className="crop grid lg:grid-cols-5 gap-16 items-start p-6 sm:p-12" data-reveal>
           {/* Left: Info */}
           <div className="lg:col-span-2">
             <p className="text-white/45 text-[16px] leading-relaxed">
@@ -190,7 +183,7 @@ const BookACall = () => {
               {benefits.map((b) => (
                 <li key={b} className="flex items-center gap-3 text-sm text-white/60">
                   <span className="w-5 h-5 rounded-full bg-primary/15 border border-primary/25 flex-shrink-0 flex items-center justify-center">
-                    <svg className="w-2.5 h-2.5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
+                    <svg className="w-2.5 h-2.5 text-lilac" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                     </svg>
                   </span>
@@ -203,7 +196,7 @@ const BookACall = () => {
               <p className="text-xs font-semibold tracking-wider uppercase text-white/50 mb-1">Prefer a quick call?</p>
               <a
                 href={BOOKING_URL}
-                className="text-sm font-semibold text-white hover:text-primary transition-colors flex items-center gap-1"
+                className="text-sm font-semibold text-white hover:text-lilac transition-colors flex items-center gap-1"
               >
                 Book a 30-minute pipeline review <MdArrowOutward />
               </a>
@@ -405,7 +398,7 @@ const BookACall = () => {
               </form>
             )}
           </div>
-        </motion.div>
+        </div>
 
         {/* ── Bottom rule + socials ──────────────────────────────── */}
         <div className="flex items-center gap-6 mt-20 pt-8 border-t border-white/8">

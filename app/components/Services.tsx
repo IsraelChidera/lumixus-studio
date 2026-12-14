@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { MdArrowOutward } from "react-icons/md";
 import Container from "@/app/components/Elements/Container";
+import { SectionLabel, TwoTone } from "@/app/components/Elements/Editorial";
 
 // The three offers are a path: diagnose, build, grow. Shown side by side so a
 // buyer can compare them without clicking anything open.
@@ -48,7 +49,7 @@ const services = [
 
 const Check = ({ featured }: { featured: boolean }) => (
   <svg
-    className={`w-4 h-4 mt-[3px] flex-shrink-0 ${featured ? "text-[#a7a9ff]" : "text-primary"}`}
+    className={`w-4 h-4 mt-[3px] flex-shrink-0 ${featured ? "text-lilac" : "text-primary"}`}
     fill="none"
     viewBox="0 0 24 24"
     stroke="currentColor"
@@ -59,73 +60,89 @@ const Check = ({ featured }: { featured: boolean }) => (
   </svg>
 );
 
+// A light section: the first change of pace after the dark opening. The core
+// offer stays dark, so it reads as the centre of the three.
 const Services = () => {
   return (
-    <section id="services" className="py-24 sm:py-32 bg-surface">
+    <section id="services" className="cv-auto py-24 sm:py-36 bg-fog text-ink">
       <Container>
-        <div className="grid lg:grid-cols-[1fr_400px] gap-6 lg:gap-16 items-end mb-14 sm:mb-16">
-          <h2
-            className="font-bold text-text"
-            style={{ fontSize: "clamp(34px, 5vw, 64px)", letterSpacing: "-0.035em", lineHeight: 1.02 }}
-          >
-            Three ways to work with us.
-          </h2>
-          <p className="text-muted text-[16px] leading-relaxed">
-            Each one builds on the last. Start with a diagnosis, fix the
-            foundations, then keep the pipeline growing.
+        <SectionLabel tone="light" index="02" label="Ways to work" caption="Diagnose. Build. Grow." />
+
+        <div className="mt-14 sm:mt-20 grid lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] gap-8 lg:gap-20 items-end mb-14 sm:mb-20">
+          <TwoTone tone="light" lead="Three ways to work with us." turn="Each one builds on the last." />
+          <p className="text-ink/60 text-[17px] leading-relaxed max-w-md" data-reveal>
+            Start with a diagnosis, fix the foundations, then keep the pipeline growing. Every engagement has a
+            fixed scope and a clear output.
           </p>
         </div>
 
-        <ol className="grid lg:grid-cols-3 gap-5 items-stretch">
-          {services.map((s) => (
-            <li
-              key={s.title}
-              className={`relative flex flex-col rounded-[28px] p-8 sm:p-9 ${
-                s.featured
-                  ? "bg-dark text-white shadow-[0_40px_80px_-40px_rgba(54,0,255,0.6)] lg:-my-4 lg:py-12"
-                  : "bg-white text-text ring-1 ring-border"
-              }`}
-            >
-              <p className={`text-[13px] font-semibold ${s.featured ? "text-[#a7a9ff]" : "text-primary"}`}>
-                {s.stage}
-              </p>
-              <h3 className="mt-3 text-[28px] font-bold tracking-[-0.03em] leading-tight">{s.title}</h3>
-              <p className={`mt-4 text-[15px] leading-relaxed ${s.featured ? "text-white/65" : "text-muted"}`}>
-                {s.description}
-              </p>
+        <ol className="grid lg:grid-cols-3 gap-5 items-stretch" data-stagger>
+          {services.map((s, i) => {
+            const f = s.featured;
+            return (
+              <li
+                key={s.title}
+                data-stagger-item
+                className={`relative flex flex-col rounded-[24px] p-8 sm:p-9 transition-shadow duration-300 ${
+                  f
+                    ? "bg-ink text-fog shadow-[0_50px_120px_-50px_rgba(54,0,255,0.75)] lg:-my-4 lg:py-12"
+                    : "bg-white ring-1 ring-ink/[0.08] hover:shadow-[0_30px_80px_-40px_rgba(25,21,51,0.35)]"
+                }`}
+              >
+                <div className="flex items-center justify-between">
+                  <p className={`font-mono text-[11px] uppercase tracking-[0.2em] ${f ? "text-white/40" : "text-ink/45"}`}>
+                    0{i + 1} <span className={`mx-1 ${f ? "text-white/20" : "text-ink/20"}`}>/</span> {s.stage}
+                  </p>
+                  {f && (
+                    <span className="rounded-full bg-primary px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-white">
+                      Core
+                    </span>
+                  )}
+                </div>
+                <h3 className={`mt-6 text-[28px] font-medium tracking-[-0.03em] leading-tight ${f ? "text-fog" : "text-ink"}`}>
+                  {s.title}
+                </h3>
+                <p className={`mt-4 text-[15px] leading-relaxed ${f ? "text-white/55" : "text-ink/60"}`}>{s.description}</p>
 
-              <ul className="mt-7 space-y-3">
-                {s.includes.map((item) => (
-                  <li key={item} className={`flex gap-3 text-[15px] ${s.featured ? "text-white/90" : "text-text/85"}`}>
-                    <Check featured={s.featured} />
-                    {item}
-                  </li>
-                ))}
-              </ul>
+                <ul className="mt-7 space-y-3">
+                  {s.includes.map((item) => (
+                    <li key={item} className={`flex gap-3 text-[15px] ${f ? "text-white/80" : "text-ink/80"}`}>
+                      <Check featured={f} />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
 
-              <dl className={`mt-8 pt-6 border-t grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 text-[14px] ${s.featured ? "border-white/10" : "border-border"}`}>
-                <dt className={s.featured ? "text-white/45" : "text-muted"}>Timeline</dt>
-                <dd className="font-semibold">{s.timeline}</dd>
-                <dt className={s.featured ? "text-white/45" : "text-muted"}>Best for</dt>
-                <dd className={s.featured ? "text-white/80" : "text-text/80"}>{s.bestFor}</dd>
-              </dl>
-
-              <div className="mt-auto pt-8">
-                <p className={`text-[13px] mb-4 ${s.featured ? "text-white/45" : "text-muted"}`}>{s.note}</p>
-                <Link
-                  href="#contact"
-                  className={`inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold transition-colors ${
-                    s.featured
-                      ? "bg-primary text-white hover:bg-secondary"
-                      : "bg-surface text-text hover:bg-primary hover:text-white"
+                <dl
+                  className={`mt-8 pt-6 border-t grid grid-cols-[auto_1fr] gap-x-6 gap-y-3 text-[14px] ${
+                    f ? "border-white/10" : "border-ink/10"
                   }`}
                 >
-                  {s.featured ? "Book a pipeline review" : `Ask about the ${s.title.split(" ").slice(-1)[0].toLowerCase()}`}
-                  <MdArrowOutward aria-hidden="true" />
-                </Link>
-              </div>
-            </li>
-          ))}
+                  <dt className={`font-mono text-[12px] uppercase tracking-wider pt-0.5 ${f ? "text-white/35" : "text-ink/40"}`}>
+                    Timeline
+                  </dt>
+                  <dd className={`font-semibold ${f ? "text-fog" : "text-ink"}`}>{s.timeline}</dd>
+                  <dt className={`font-mono text-[12px] uppercase tracking-wider pt-0.5 ${f ? "text-white/35" : "text-ink/40"}`}>
+                    Best for
+                  </dt>
+                  <dd className={f ? "text-white/70" : "text-ink/70"}>{s.bestFor}</dd>
+                </dl>
+
+                <div className="mt-auto pt-8">
+                  <p className={`text-[13px] mb-4 ${f ? "text-white/40" : "text-ink/45"}`}>{s.note}</p>
+                  <Link
+                    href="#contact"
+                    className={`inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold transition-colors ${
+                      f ? "bg-fog text-ink hover:bg-white" : "bg-ink/[0.06] text-ink hover:bg-primary hover:text-white"
+                    }`}
+                  >
+                    {f ? "Book a free pipeline review" : `Ask about the ${s.title.split(" ").slice(-1)[0].toLowerCase()}`}
+                    <MdArrowOutward aria-hidden="true" />
+                  </Link>
+                </div>
+              </li>
+            );
+          })}
         </ol>
       </Container>
     </section>

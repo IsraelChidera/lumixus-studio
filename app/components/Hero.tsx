@@ -1,231 +1,171 @@
-"use client";
-
-import { motion, useReducedMotion } from "motion/react";
 import Container from "@/app/components/Elements/Container";
-import Button from "@/app/components/Elements/Button";
-import Link from "next/link";
-import { MdArrowOutward } from "react-icons/md";
+import { BracketLink } from "@/app/components/Elements/Editorial";
+import AuditForm from "@/app/components/AuditForm";
 
-// The orbit is the growth system itself: three rings around the outcome.
-// Inner ring brings prospects in, middle ring converts them, outer ring
-// follows up and measures. Each ring turns at its own pace.
-type Ring = {
-  name: string;
-  radius: number; // % of the orbit's width, from the centre
-  duration: number; // seconds per revolution
-  offset: number; // starting angle in degrees
-  dot: string;
-  stroke: string;
-  nodes: string[];
-};
-
-const rings: Ring[] = [
-  {
-    name: "Attract",
-    radius: 22,
-    duration: 46,
-    offset: -90,
-    dot: "bg-primary",
-    stroke: "border-primary/25",
-    nodes: ["SEO", "Content", "Ads"],
-  },
-  {
-    name: "Convert",
-    radius: 34,
-    duration: 70,
-    offset: -30,
-    dot: "bg-accent",
-    stroke: "border-accent/20",
-    nodes: ["Positioning", "Website", "Landing pages"],
-  },
-  {
-    name: "Follow up",
-    radius: 46,
-    duration: 96,
-    offset: 10,
-    dot: "bg-[#a7a9ff]",
-    stroke: "border-[#a7a9ff]/40 border-dashed",
-    nodes: ["CRM", "Automation", "Reporting"],
-  },
+const CHECKS = [
+  { label: "Conversion & UX", note: "Calls to action, forms, trust" },
+  { label: "SEO", note: "Titles, structure, indexing" },
+  { label: "Performance", note: "Load speed, Core Web Vitals" },
+  { label: "Accessibility", note: "Contrast, labels, keyboard" },
 ];
 
-const Orbit = () => (
-  <div className="relative w-full max-w-[560px] mx-auto aspect-square">
-    {/* Soft field behind the system */}
-    <div className="absolute inset-[8%] rounded-full bg-primary/[0.06] blur-3xl" aria-hidden="true" />
+// Hero for a sales page: the headline sells the outcome, the free PageLens
+// audit is the main action, and a call is the fallback. On large screens an
+// illustrated scan sits beside it. The scan is CSS only, decorative, and
+// labelled as an illustration, so it never passes for real results.
+const Hero = () => (
+  <header className="relative isolate overflow-hidden bg-ink">
+    {/* Backdrop: brand glow over a faint grid that fades out at the edges */}
+    <div className="hero-grid pointer-events-none absolute inset-0 -z-10" aria-hidden="true" />
+    <div
+      className="hero-glow pointer-events-none absolute -top-40 left-1/2 -z-10 h-[620px] w-[1100px] -translate-x-1/2 rounded-full"
+      aria-hidden="true"
+    />
+    <div
+      className="pointer-events-none absolute bottom-0 inset-x-0 -z-10 h-40 bg-gradient-to-b from-transparent to-ink"
+      aria-hidden="true"
+    />
 
-    {rings.map((ring) => {
-      const size = ring.radius * 2;
-      const spin = `${ring.duration}s`;
-      return (
-        <div key={ring.name} aria-hidden="true">
-          {/* Track */}
-          <div
-            className={`absolute rounded-full border ${ring.stroke}`}
-            style={{
-              width: `${size}%`,
-              height: `${size}%`,
-              left: `${50 - ring.radius}%`,
-              top: `${50 - ring.radius}%`,
-            }}
-          />
-          {/* Rotating layer carrying the nodes */}
-          <div
-            className="absolute inset-0 animate-[spin_linear_infinite] motion-reduce:animate-none"
-            style={{ animationDuration: spin }}
+    <Container>
+      <div className="grid items-center gap-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16 pt-28 sm:pt-36 lg:pt-[min(10rem,18svh)] pb-20 sm:pb-28">
+        {/* Copy and the action */}
+        <div>
+          <a
+            href="#hero-audit-url"
+            className="fx-up group inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.04] py-1.5 pl-1.5 pr-4 text-[13px] text-white/70 backdrop-blur hover:border-lilac/40 hover:text-white transition-colors"
           >
-            {ring.nodes.map((node, i) => {
-              const angle = ((ring.offset + (360 / ring.nodes.length) * i) * Math.PI) / 180;
-              const x = 50 + ring.radius * Math.cos(angle);
-              const y = 50 + ring.radius * Math.sin(angle);
-              return (
-                <div
-                  key={node}
-                  className="absolute -translate-x-1/2 -translate-y-1/2"
-                  style={{ left: `${x}%`, top: `${y}%` }}
-                >
-                  {/* Counter-rotate so labels stay upright */}
-                  <div
-                    className="animate-[spin_linear_infinite] [animation-direction:reverse] motion-reduce:animate-none"
-                    style={{ animationDuration: spin }}
-                  >
-                    <span className="flex items-center gap-1.5 whitespace-nowrap rounded-full bg-white border border-border shadow-[0_6px_20px_-8px_rgba(54,0,255,0.25)] pl-2 pr-3 py-1.5 text-[11px] sm:text-[13px] font-medium text-text">
-                      <span className={`w-1.5 h-1.5 rounded-full ${ring.dot}`} />
-                      {node}
-                    </span>
-                  </div>
-                </div>
-              );
-            })}
+            <span className="whitespace-nowrap rounded-full bg-primary px-2.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-white">
+              Free tool
+            </span>
+            <span className="relative flex h-2 w-2" aria-hidden="true">
+              <span className="pulse-ring absolute inline-flex h-full w-full rounded-full bg-emerald-400" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+            </span>
+            <span className="sm:hidden">Audit any website in seconds</span>
+            <span className="hidden sm:inline">PageLens audits any website in seconds</span>
+          </a>
+
+          {/* The headline paints immediately: no entrance animation, so LCP isn't held back. */}
+          <h1
+            className="mt-7 font-medium tracking-[-0.04em] text-fog"
+            style={{ fontSize: "clamp(40px, 5.6vw, 76px)", lineHeight: 1.0 }}
+          >
+            <span className="block [text-wrap:balance]">Find out why your website</span>
+            <span className="block [text-wrap:balance]">
+              isn&apos;t{" "}
+              <span className="hero-shine font-serif italic font-normal tracking-[-0.015em] text-[1.06em]">
+                winning clients.
+              </span>
+            </span>
+          </h1>
+
+          <p
+            className="fx-up mt-6 sm:mt-7 max-w-[34rem] text-[16px] sm:text-[18px] leading-[1.6] text-white/60"
+            style={{ ["--d" as string]: "0.1s" }}
+          >
+            Paste your URL and get a free audit of your site&apos;s UX, SEO, accessibility and performance, with
+            clear fixes ranked by impact. Then, if you want, we&apos;ll build them for you.
+          </p>
+
+          <div className="fx-up mt-8 sm:mt-10 max-w-xl" style={{ ["--d" as string]: "0.2s" }}>
+            <div className="hero-form relative rounded-[28px] p-2 sm:p-2.5">
+              <AuditForm id="hero-audit-url" buttonLabel="Get my free audit" placement="hero" variant="hero" />
+            </div>
+            <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-[13px] text-white/50">
+              {["100% free", "No sign-up", "Results in seconds"].map((item) => (
+                <li key={item} className="inline-flex items-center gap-1.5">
+                  <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 text-lilac" fill="none" aria-hidden="true">
+                    <path d="M3.5 8.5l3 3 6-7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div
+            className="fx-up mt-9 flex flex-wrap items-center gap-x-5 gap-y-2 text-[14px] text-white/45"
+            style={{ ["--d" as string]: "0.3s" }}
+          >
+            <span>Rather talk it through?</span>
+            <BracketLink href="#contact">Book a free 30-minute pipeline review</BracketLink>
           </div>
         </div>
-      );
-    })}
 
-    {/* The outcome at the centre */}
-    <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[27%] aspect-square rounded-full bg-primary shadow-[0_20px_60px_-12px_rgba(54,0,255,0.55)] flex flex-col items-center justify-center text-center p-2">
-      <span className="text-white font-bold leading-tight text-[12px] sm:text-[17px] tracking-tight">
-        Qualified
-        <br />
-        leads
-      </span>
-    </div>
-  </div>
-);
+        {/* Illustrated scan (large screens only, decorative) */}
+        <figure className="fx-up relative hidden lg:block" style={{ ["--d" as string]: "0.25s" }}>
+          <div className="absolute -inset-6 rounded-[40px] bg-primary/20 blur-3xl" aria-hidden="true" />
+          <div className="hero-float relative rounded-2xl border border-white/10 bg-ink-2/80 shadow-[0_30px_80px_-20px_rgba(54,0,255,0.45)] backdrop-blur-xl">
+            {/* Browser chrome */}
+            <div className="flex items-center gap-3 border-b border-white/[0.07] px-4 py-3">
+              <div className="flex gap-1.5" aria-hidden="true">
+                <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+                <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+                <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+              </div>
+              <div className="flex-1 truncate rounded-md bg-white/[0.05] px-3 py-1 font-mono text-[11px] text-white/45">
+                pagelens.lumixus-studio.com
+              </div>
+            </div>
 
-const Hero = () => {
-  const reduceMotion = useReducedMotion();
+            {/* Page being scanned */}
+            <div className="relative overflow-hidden px-5 pt-5 pb-4" aria-hidden="true">
+              <div className="space-y-2.5">
+                <div className="h-3 w-2/3 rounded bg-white/[0.12]" />
+                <div className="h-2 w-full rounded bg-white/[0.06]" />
+                <div className="h-2 w-5/6 rounded bg-white/[0.06]" />
+                <div className="mt-4 grid grid-cols-3 gap-2">
+                  <div className="h-14 rounded-lg bg-white/[0.05]" />
+                  <div className="h-14 rounded-lg bg-white/[0.05]" />
+                  <div className="h-14 rounded-lg bg-white/[0.05]" />
+                </div>
+              </div>
+              <div className="scan-beam absolute inset-x-0 top-0 h-16" />
+            </div>
 
-  const rise = (delay = 0) =>
-    reduceMotion
-      ? {}
-      : {
-        initial: { y: 20, opacity: 0 },
-        animate: { y: 0, opacity: 1 },
-        transition: { duration: 0.6, delay, ease: "easeOut" as const },
-      };
-
-  return (
-    <header className="relative overflow-hidden bg-white">
-      {/* Faint ring field echoing the orbit, anchored to the right */}
-      <div
-        className="absolute -right-[20%] top-1/2 -translate-y-1/2 w-[1100px] h-[1100px] rounded-full pointer-events-none opacity-60"
-        style={{
-          background:
-            "repeating-radial-gradient(circle at center, transparent 0 79px, rgba(54,0,255,0.05) 79px 80px)",
-          maskImage: "radial-gradient(circle at center, black 30%, transparent 70%)",
-          WebkitMaskImage: "radial-gradient(circle at center, black 30%, transparent 70%)",
-        }}
-        aria-hidden="true"
-      />
-
-      <Container className="relative z-10 pt-32 sm:pt-36 pb-16 sm:pb-24">
-        <div className="grid lg:grid-cols-[1.05fr_1fr] gap-12 lg:gap-8 items-center">
-          {/* ── Copy ─────────────────────────────────────────────── */}
-          <div>
-            <motion.p
-              {...rise(0)}
-              className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1.5 text-[13px] font-medium text-text/80"
-            >
-              <span className="relative flex h-1.5 w-1.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-60 motion-reduce:hidden" />
-                <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-green-500" />
-              </span>
-              Digital growth systems for B2B service businesses
-            </motion.p>
-
-            <motion.h1
-              {...rise(0.08)}
-              className="mt-7 font-bold text-text leading-[1.02] tracking-[-0.035em]"
-              style={{ fontSize: "clamp(40px, 5.4vw, 76px)" }}
-            >
-              Turn your digital presence into a steady source of clients.
-            </motion.h1>
-
-            <motion.p
-              {...rise(0.16)}
-              className="mt-6 text-muted text-[17px] sm:text-[19px] leading-[1.6] max-w-[34rem]"
-            >
-              We build the system that brings the right prospects to you, turns
-              them into enquiries and follows up until they become customers:
-              positioning, website, content, SEO and automation, working as one.
-            </motion.p>
-
-            <motion.div {...rise(0.24)} className="mt-9 flex flex-col sm:flex-row gap-3">
-              <Link
-                href="/checklist"
-                className="group inline-flex items-center justify-center gap-2.5 rounded-full border-2 border-primary/25 bg-primary/[0.04] px-6 py-3 text-sm font-semibold text-primary hover:border-primary hover:bg-primary/[0.08] transition-colors"
-              >
-                <span className="rounded-full bg-primary px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-white">
-                  Free
-                </span>
-                Get your website score
-                <MdArrowOutward className="text-base transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-              </Link>
-              <Button href="#contact" variant="primary">
-                Book a free pipeline review
-              </Button>
-              {/* The lead magnet: for visitors not ready to book a call yet */}
-
-            </motion.div>
-
-            <motion.p {...rise(0.3)} className="mt-5 text-[14px] text-muted">
-              30-point checklist, results in about 10 minutes.{" "}
-              <Link href="/work" className="font-semibold text-text underline-offset-4 hover:underline">
-                Or see client results
-              </Link>
-            </motion.p>
-          </div>
-
-          {/* ── Orbit ────────────────────────────────────────────── */}
-          <motion.div
-            initial={reduceMotion ? undefined : { opacity: 0, scale: 0.94 }}
-            animate={reduceMotion ? undefined : { opacity: 1, scale: 1 }}
-            transition={{ duration: 0.9, delay: 0.15, ease: "easeOut" }}
-          >
-            <Orbit />
-            {/* Legend: what each ring does */}
-            <ul className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 text-[13px] text-muted">
-              {rings.map((ring) => (
-                <li key={ring.name} className="flex items-center gap-2">
-                  <span className={`w-2 h-2 rounded-full ${ring.dot}`} />
-                  <span>
-                    <span className="font-semibold text-text">{ring.name}</span>{" "}
-                    {ring.nodes.join(", ")}
+            {/* Checks ticking off */}
+            <ul className="space-y-1 border-t border-white/[0.07] p-3">
+              {CHECKS.map((check, i) => (
+                <li
+                  key={check.label}
+                  className="scan-row flex items-center gap-3 rounded-lg px-3 py-2.5"
+                  style={{ ["--i" as string]: i }}
+                >
+                  <span className="scan-icon relative flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/15">
+                    <span className="scan-spin absolute inset-0 rounded-full border-2 border-transparent border-t-lilac" />
+                    <svg viewBox="0 0 16 16" className="scan-tick h-3 w-3 text-white" fill="none" aria-hidden="true">
+                      <path d="M3.5 8.5l3 3 6-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </span>
+                  <span className="flex-1">
+                    <span className="block text-[14px] font-medium text-fog">{check.label}</span>
+                    <span className="block text-[12px] text-white/40">{check.note}</span>
                   </span>
                 </li>
               ))}
             </ul>
-            <p className="sr-only">
-              The Lumixus growth system: attract prospects with SEO, content and ads;
-              convert them with positioning, your website and landing pages; and follow
-              up with CRM, automation and reporting, all centred on qualified leads.
-            </p>
-          </motion.div>
-        </div>
-      </Container>
-    </header>
-  );
-};
+
+            <div className="flex items-center justify-between border-t border-white/[0.07] px-5 py-3.5">
+              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/40">Fixes ranked by impact</span>
+              <span className="scan-done rounded-full bg-primary/90 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-white">
+                Report ready
+              </span>
+            </div>
+          </div>
+
+          {/* Floating badge */}
+          <div className="hero-float-2 absolute -right-6 -top-7 rounded-xl border border-white/10 bg-ink/90 px-4 py-3 shadow-2xl backdrop-blur-xl" aria-hidden="true">
+            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/40">4 areas checked</p>
+            <p className="mt-0.5 text-[14px] font-medium text-fog">Clear, prioritised fixes</p>
+          </div>
+
+          <figcaption className="mt-5 text-center font-mono text-[11px] uppercase tracking-[0.2em] text-white/35">
+            Illustration of a PageLens scan
+          </figcaption>
+        </figure>
+      </div>
+    </Container>
+  </header>
+);
 
 export default Hero;

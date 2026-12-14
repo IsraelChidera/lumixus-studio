@@ -111,43 +111,48 @@ body {
 }
 
 /* ─── Custom cursor ───────────────────────────────── */
+/* A small dot that trails the pointer and opens into a label over work
+   cards. Moved with transform only, so it never triggers layout. */
 .cursor {
-  width: 20px;
-  height: 20px;
-  border: 1px solid white;
-  border-radius: 50%;
-  position: absolute;
-  pointer-events: none;
+  position: fixed;
+  top: 0;
+  left: 0;
   z-index: 999;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 999px;
+  background: #ffffff;
+  mix-blend-mode: difference;
+  opacity: 0;
+  transition: width 0.25s ease, height 0.25s ease, margin 0.25s ease, opacity 0.2s ease, background-color 0.2s ease;
+  will-change: transform;
 }
-
-.cursor::after {
-  content: "";
-  width: 20px;
-  height: 20px;
-  position: absolute;
-  border: 2px solid blue;
-  border-radius: 50%;
-  opacity: 0.5;
-  top: -8px;
-  left: -8px;
+.cursor.is-visible { opacity: 1; }
+.cursor.is-label {
+  width: 84px;
+  height: 84px;
+  margin: -42px 0 0 -42px;
+  background: #3600ff;
+  mix-blend-mode: normal;
 }
-
-@keyframes cursorAnim {
-  0%   { transform: scale(1); }
-  50%  { transform: scale(5); }
-  100% { transform: scale(1); opacity: 0; }
+.cursor span {
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.15s ease;
 }
+.cursor.is-label span { opacity: 1; }
 
-.expand {
-  animation: cursorAnim 0.5s forwards;
-}
-
-/* Touch/coarse-pointer devices have no hover cursor to track */
-@media (pointer: coarse) {
-  .cursor {
-    display: none;
-  }
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .cursor { display: none; }
 }
 
 /* ─── Input focus ─────────────────────────────────── */
@@ -195,4 +200,232 @@ a, button {
     position: static;
     margin-top: 32px;
   }
+}
+
+/* ─── Editorial art direction ─────────────────────── */
+
+/* Crop marks in each corner, drawn with gradients so no extra elements. */
+.crop {
+  --crop-c: rgba(255, 255, 255, 0.28);
+  --crop-l: 14px;
+  background:
+    linear-gradient(var(--crop-c), var(--crop-c)) top left / var(--crop-l) 1px no-repeat,
+    linear-gradient(var(--crop-c), var(--crop-c)) top left / 1px var(--crop-l) no-repeat,
+    linear-gradient(var(--crop-c), var(--crop-c)) top right / var(--crop-l) 1px no-repeat,
+    linear-gradient(var(--crop-c), var(--crop-c)) top right / 1px var(--crop-l) no-repeat,
+    linear-gradient(var(--crop-c), var(--crop-c)) bottom left / var(--crop-l) 1px no-repeat,
+    linear-gradient(var(--crop-c), var(--crop-c)) bottom left / 1px var(--crop-l) no-repeat,
+    linear-gradient(var(--crop-c), var(--crop-c)) bottom right / var(--crop-l) 1px no-repeat,
+    linear-gradient(var(--crop-c), var(--crop-c)) bottom right / 1px var(--crop-l) no-repeat;
+}
+
+/* Typewriter in pure CSS: a monospace line revealed one character per step.
+   Set --chars to the text length. */
+.typewriter {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: bottom;
+  width: 0;
+  animation: typewriter 1.4s steps(var(--chars)) 0.35s forwards;
+}
+@keyframes typewriter {
+  to { width: calc(var(--chars) * 1ch); }
+}
+.caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  background: currentColor;
+  animation: caret 1s steps(1) infinite;
+}
+@keyframes caret {
+  50% { opacity: 0; }
+}
+
+/* Entrance for hero elements around the headline. The headline itself never
+   animates, so it paints straight away and LCP is not delayed. */
+.fx-up {
+  animation: fx-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--d, 0s);
+}
+@keyframes fx-up {
+  from { opacity: 0; transform: translateY(14px); }
+}
+
+/* Reading progress along the top edge, driven by scroll position in CSS
+   (no JavaScript). Browsers without scroll timelines simply skip it. */
+.scroll-progress { display: none; }
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    display: block;
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 2px;
+    z-index: 70;
+    background: #3600ff;
+    transform-origin: 0 50%;
+    animation: scroll-progress linear both;
+    animation-timeline: scroll(root);
+  }
+}
+@keyframes scroll-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* A dot travelling round the process ring. */
+.orbit-dot {
+  animation: orbit 14s linear infinite;
+}
+@keyframes orbit {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .typewriter { animation: none; width: auto; }
+  .caret, .orbit-dot, .marquee-track { animation: none; }
+  .fx-up { animation: none; }
+  .scroll-progress { display: none; }
+}
+
+/* Lightweight reveal engine (phones and low-power devices, see ScrollFX).
+   Opacity and transform only, so the browser animates them off the main thread. */
+[data-fx="pending"] {
+  opacity: 0;
+  transform: translateY(28px);
+}
+[data-fx="pending"],
+[data-fx="in"] {
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-fx="pending-lines"] [data-line] {
+  transform: translateY(105%);
+}
+[data-fx="in"] [data-line] {
+  transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+[data-fx="in"] > span:nth-child(2) [data-line] {
+  transition-delay: 0.09s;
+}
+
+/* Below-the-fold sections skip layout and paint until they near the viewport.
+   "auto" makes the browser remember each section's real height once seen. */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1100px;
+}
+
+/* ─── Hero ─────────────────────────────────────────── */
+
+/* Faint grid, faded out towards the edges so it reads as texture, not lines. */
+.hero-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 80%);
+}
+
+/* Brand glow behind the headline. */
+.hero-glow {
+  background:
+    radial-gradient(closest-side, rgba(54, 0, 255, 0.55), transparent),
+    radial-gradient(closest-side at 70% 60%, rgba(167, 169, 255, 0.25), transparent);
+  filter: blur(40px);
+  opacity: 0.8;
+}
+
+/* Light sweeping across the italic words, once. */
+.hero-shine {
+  background: linear-gradient(100deg, #a7a9ff 20%, #ffffff 40%, #a7a9ff 60%) 0 0 / 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: hero-shine 2.4s 0.4s ease-out both;
+}
+@keyframes hero-shine {
+  from { background-position: 100% 0; }
+  to { background-position: 0 0; }
+}
+
+/* Glowing gradient border round the audit form. */
+.hero-form {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 0 1px rgba(54, 0, 255, 0.15), 0 20px 60px -20px rgba(54, 0, 255, 0.6);
+  backdrop-filter: blur(12px);
+  transition: box-shadow 0.3s, border-color 0.3s;
+}
+.hero-form:focus-within {
+  border-color: rgba(167, 169, 255, 0.45);
+  box-shadow: 0 0 0 4px rgba(54, 0, 255, 0.25), 0 20px 60px -20px rgba(54, 0, 255, 0.8);
+}
+
+.pulse-ring { animation: pulse-ring 1.8s cubic-bezier(0, 0, 0.2, 1) infinite; }
+@keyframes pulse-ring {
+  75%, 100% { transform: scale(2.4); opacity: 0; }
+}
+
+.hero-float { animation: hero-float 7s ease-in-out infinite; }
+.hero-float-2 { animation: hero-float 7s ease-in-out -3.5s infinite; }
+@keyframes hero-float {
+  50% { transform: translateY(-10px); }
+}
+
+/* The illustrated scan: a beam sweeps the page, then each check ticks off in
+   turn and the report badge lights up. Loops every 8s. */
+.scan-beam {
+  background: linear-gradient(to bottom, transparent, rgba(167, 169, 255, 0.28) 85%, #a7a9ff);
+  border-bottom: 1px solid #a7a9ff;
+  animation: scan-beam 8s ease-in-out infinite;
+}
+@keyframes scan-beam {
+  0% { transform: translateY(-100%); opacity: 0; }
+  5% { opacity: 1; }
+  40% { transform: translateY(220%); opacity: 1; }
+  48%, 100% { transform: translateY(220%); opacity: 0; }
+}
+.scan-row { animation: scan-row 8s infinite; }
+@keyframes scan-row {
+  0%, 10% { background: transparent; }
+  20%, 85% { background: rgba(255, 255, 255, 0.03); }
+  100% { background: transparent; }
+}
+.scan-spin { animation: scan-spin 0.8s linear infinite, scan-hide 8s infinite; animation-delay: 0s, calc(var(--i) * 0.7s); }
+@keyframes scan-spin { to { transform: rotate(360deg); } }
+@keyframes scan-hide {
+  0%, 18% { opacity: 1; }
+  20%, 92% { opacity: 0; }
+  100% { opacity: 1; }
+}
+.scan-icon { animation: scan-icon 8s infinite; animation-delay: calc(var(--i) * 0.7s); }
+@keyframes scan-icon {
+  0%, 18% { background: transparent; border-color: rgba(255, 255, 255, 0.15); }
+  20%, 92% { background: #3600ff; border-color: #3600ff; }
+  100% { background: transparent; border-color: rgba(255, 255, 255, 0.15); }
+}
+.scan-tick { animation: scan-tick 8s infinite; animation-delay: calc(var(--i) * 0.7s); }
+@keyframes scan-tick {
+  0%, 18% { opacity: 0; transform: scale(0.4); }
+  21%, 92% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; }
+}
+.scan-done { animation: scan-done 8s infinite; }
+@keyframes scan-done {
+  0%, 52% { opacity: 0.25; box-shadow: none; }
+  56%, 92% { opacity: 1; box-shadow: 0 0 20px rgba(54, 0, 255, 0.8); }
+  100% { opacity: 0.25; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-shine, .pulse-ring, .hero-float, .hero-float-2, .scan-beam, .scan-row,
+  .scan-spin, .scan-icon, .scan-tick, .scan-done { animation: none; }
+  .hero-shine { background-position: 0 0; }
+  .scan-spin, .scan-beam { display: none; }
+  .scan-icon { background: #3600ff; border-color: #3600ff; }
+  .scan-done { opacity: 1; }
 }

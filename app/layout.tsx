@@ -2,9 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Script from "next/script";
 import localFont from "next/font/local";
-import { Instrument_Serif } from "next/font/google";
-import { MotionConfig } from "motion/react";
-import FloatingButton from "./components/FloatingButton";
+import { Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import CustomCursor from "./components/CustomCursor";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -113,6 +111,14 @@ const myFont = localFont({
     }
   ],
   variable: "--font-graphik"
+});
+
+// Labels, indexes and bracketed actions: the editorial "annotation" voice.
+const monoFont = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-mono",
+  display: "swap"
 });
 
 const serifFont = Instrument_Serif({
@@ -249,7 +255,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${myFont.variable} ${myFont.className} ${serifFont.variable}`}
+      className={`${myFont.variable} ${myFont.className} ${serifFont.variable} ${monoFont.variable}`}
     >
       <head></head>
 
@@ -265,18 +271,13 @@ export default function RootLayout({
       </Script>
 
       <body className="relative">
-        <MotionConfig reducedMotion="user">
-          <Navbar />
-          {children}
-          <Footer />
-          <FloatingButton />
-          <CustomCursor />
-        </MotionConfig>
+        <Navbar />
+        {children}
+        <Footer />
+        <CustomCursor />
 
-        <script
-          src="//code.tidio.co/eags5ma6uvurxlw7que0lrhkgybpmcfl.js"
-          async
-        ></script>
+        {/* Live chat loads after everything else, so it never delays the page */}
+        <Script src="https://code.tidio.co/eags5ma6uvurxlw7que0lrhkgybpmcfl.js" strategy="lazyOnload" />
 
         {/* Structured Data - Organization */}
         <script

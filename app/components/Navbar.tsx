@@ -2,24 +2,23 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, AnimatePresence } from "motion/react";
 import logo from "@/public/logo-white.png";
-import {
-  FaBarsStaggered,
-  FaFacebook,
-  FaInstagram,
-  FaXmark
-} from "react-icons/fa6";
+import { FaBarsStaggered, FaFacebook, FaInstagram, FaXmark } from "react-icons/fa6";
 import { MdArrowOutward } from "react-icons/md";
+import { PAGELENS_URL } from "@/app/lib/site";
 
 const navLinks = [
   { label: "Services", href: "/#services" },
   { label: "Work", href: "/work" },
   { label: "Process", href: "/#process" },
-  { label: "Free checklist", href: "/checklist" },
+  { label: "Contact", href: "/#contact" },
   { label: "Journal", href: "/resources" }
 ];
 
+// The mobile menu stays mounted and slides with CSS transitions, so the
+// navbar needs no animation library. Its links opt out of prefetching:
+// mounted but off screen, they'd otherwise make Next.js prefetch every page
+// on load.
 const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -46,14 +45,18 @@ const Navbar = () => {
     };
   }, [mobileOpen]);
 
+  const close = () => setMobileOpen(false);
+
   return (
     <>
+      <div className="scroll-progress" aria-hidden="true" />
+
       <div className="fixed top-4 sm:top-5 left-0 right-0 z-50 flex justify-center px-4">
         <nav
           className={`w-full max-w-[1100px] flex items-center justify-between gap-4 rounded-full border transition-all duration-300 ${
             scrolled
-              ? "bg-dark/85 border-white/10 shadow-xl shadow-black/20 backdrop-blur-xl py-2 pl-5 pr-2"
-              : "bg-dark/90 border-white/10 backdrop-blur-md py-2.5 pl-6 pr-2.5"
+              ? "bg-ink/80 border-white/10 shadow-xl shadow-black/30 backdrop-blur-xl py-2 pl-5 pr-2"
+              : "bg-ink/60 border-white/[0.07] backdrop-blur-md py-2.5 pl-6 pr-2.5"
           }`}
         >
           {/* Logo */}
@@ -65,10 +68,7 @@ const Navbar = () => {
           <ul className="hidden lg:flex items-center gap-7">
             {navLinks.map((link) => (
               <li key={link.href}>
-                <Link
-                  href={link.href}
-                  className="text-[13px] font-medium text-white/55 hover:text-white transition-colors"
-                >
+                <Link href={link.href} className="text-[13px] font-medium text-white/55 hover:text-white transition-colors">
                   {link.label}
                 </Link>
               </li>
@@ -76,141 +76,128 @@ const Navbar = () => {
           </ul>
 
           {/* Desktop CTA */}
-          <Link
-            href="/#contact"
-            className="hidden lg:inline-flex items-center gap-2 bg-white hover:bg-white/90 text-dark text-[13px] font-semibold pl-5 pr-4 py-2.5 rounded-full transition-colors"
+          <a
+            href={PAGELENS_URL}
+            target="_blank"
+            rel="noopener"
+            className="group hidden lg:inline-flex items-center gap-1 rounded-full bg-fog hover:bg-white text-ink font-mono text-[12px] px-4 py-2.5 transition-colors"
           >
-            Let&apos;s talk
-            <MdArrowOutward className="text-base" />
-          </Link>
+            <span className="text-ink/40">[</span>
+            <span className="px-1">Free website audit</span>
+            <span className="transition-transform group-hover:translate-x-0.5" aria-hidden="true">
+              →
+            </span>
+            <span className="text-ink/40">]</span>
+          </a>
 
           {/* Mobile hamburger */}
-          <motion.button
-            whileTap={{ scale: 0.88 }}
-            className="lg:hidden p-2 rounded-full text-white"
+          <button
+            className="lg:hidden p-2 rounded-full text-white active:scale-90 transition-transform"
             onClick={() => setMobileOpen(true)}
             aria-label="Open menu"
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-menu"
           >
             <FaBarsStaggered className="w-4 h-4" />
-          </motion.button>
+          </button>
         </nav>
       </div>
 
       {/* Mobile menu */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.25 }}
-              className="fixed inset-0 z-[60] bg-dark/70 backdrop-blur-sm"
-              onClick={() => setMobileOpen(false)}
-              aria-hidden="true"
-            />
+      <div
+        className={`fixed inset-0 z-[60] bg-black/70 backdrop-blur-sm transition-opacity duration-300 ${
+          mobileOpen ? "opacity-100" : "opacity-0 pointer-events-none"
+        }`}
+        onClick={close}
+        aria-hidden="true"
+      />
+      <div
+        id="mobile-menu"
+        className={`fixed top-0 right-0 bottom-0 z-[61] w-full sm:max-w-sm bg-ink flex flex-col shadow-2xl transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          mobileOpen ? "translate-x-0" : "translate-x-full invisible"
+        }`}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Navigation menu"
+      >
+        <div className="flex items-center justify-between px-6 pt-6 pb-5 border-b border-white/[0.07]">
+          <Link href="/" onClick={close} prefetch={false}>
+            <Image src={logo} alt="Lumixus Studio" className="h-6 w-auto" />
+          </Link>
+          <button
+            onClick={close}
+            className="w-9 h-9 rounded-full border border-white/15 flex items-center justify-center text-white/60 hover:text-white hover:border-white/30 transition-colors"
+            aria-label="Close menu"
+          >
+            <FaXmark className="w-4 h-4" />
+          </button>
+        </div>
 
-            <motion.div
-              initial={{ x: "100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: "100%" }}
-              transition={{ type: "spring", damping: 30, stiffness: 280 }}
-              className="fixed top-0 right-0 bottom-0 z-[61] w-full sm:max-w-sm bg-dark flex flex-col shadow-2xl"
-              role="dialog"
-              aria-modal="true"
-              aria-label="Navigation menu"
-            >
-              <div className="flex items-center justify-between px-6 pt-6 pb-5 border-b border-white/[0.07]">
-                <Link href="/" onClick={() => setMobileOpen(false)}>
-                  <Image src={logo} alt="Lumixus Studio" className="h-6 w-auto" />
-                </Link>
-                <motion.button
-                  whileTap={{ scale: 0.88 }}
-                  onClick={() => setMobileOpen(false)}
-                  className="w-9 h-9 rounded-full border border-white/15 flex items-center justify-center text-white/60 hover:text-white hover:border-white/30 transition-colors"
-                  aria-label="Close menu"
-                >
-                  <FaXmark className="w-4 h-4" />
-                </motion.button>
-              </div>
-
-              <nav className="flex-1 overflow-y-auto px-6 py-6">
-                <ul>
-                  {navLinks.map((link, i) => (
-                    <motion.li
-                      key={link.href}
-                      initial={{ x: 32, opacity: 0 }}
-                      animate={{ x: 0, opacity: 1 }}
-                      transition={{
-                        delay: 0.08 + i * 0.055,
-                        duration: 0.38,
-                        ease: "easeOut"
-                      }}
-                    >
-                      <Link
-                        href={link.href}
-                        onClick={() => setMobileOpen(false)}
-                        className="group flex items-center justify-between py-5 border-b border-white/[0.07]"
-                      >
-                        <span
-                          className="font-serif italic text-white/85 group-hover:text-white transition-colors"
-                          style={{ fontSize: "clamp(26px, 6vw, 32px)" }}
-                        >
-                          {link.label}
-                        </span>
-                        <span className="w-8 h-8 rounded-full border border-white/15 flex items-center justify-center group-hover:bg-primary group-hover:border-primary transition-all duration-200">
-                          <MdArrowOutward className="text-white/50 text-sm group-hover:text-white transition-colors" />
-                        </span>
-                      </Link>
-                    </motion.li>
-                  ))}
-                </ul>
-
-                <motion.div
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.36, duration: 0.38, ease: "easeOut" }}
-                  className="mt-8"
-                >
-                  <Link
-                    href="/#contact"
-                    onClick={() => setMobileOpen(false)}
-                    className="w-full flex items-center justify-center gap-2 bg-primary hover:bg-secondary text-white font-semibold py-4 rounded-full text-base transition-colors"
-                  >
-                    Let&apos;s talk
-                    <MdArrowOutward />
-                  </Link>
-                </motion.div>
-              </nav>
-
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.45, duration: 0.35 }}
-                className="px-6 pb-8 pt-5 border-t border-white/[0.07]"
+        <nav className="flex-1 overflow-y-auto px-6 py-6">
+          <ul>
+            {navLinks.map((link, i) => (
+              <li
+                key={link.href}
+                className={`transition-all duration-500 ${mobileOpen ? "opacity-100 translate-x-0" : "opacity-0 translate-x-8"}`}
+                style={{ transitionDelay: mobileOpen ? `${80 + i * 55}ms` : "0ms" }}
               >
-                <p className="text-[11px] text-white/45 tracking-[0.12em] uppercase font-medium mb-5">
-                  Digital growth systems for B2B service businesses
-                </p>
-                <div className="flex items-center gap-3">
-                  <Link
-                    href="https://www.instagram.com/lumixus.studio/"
-                    className="p-2.5 rounded-full border border-white/15 text-white/40 hover:text-white hover:border-white/30 transition-colors"
-                  >
-                    <FaInstagram className="w-4 h-4" />
-                  </Link>
-                  <Link
-                    href="https://www.facebook.com/profile.php?id=61563258786419"
-                    className="p-2.5 rounded-full border border-white/15 text-white/40 hover:text-white hover:border-white/30 transition-colors"
-                  >
-                    <FaFacebook className="w-4 h-4" />
-                  </Link>
-                </div>
-              </motion.div>
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
+                <Link
+                  href={link.href}
+                  onClick={close}
+                  prefetch={false}
+                  className="group flex items-center justify-between py-5 border-b border-white/[0.07]"
+                >
+                  <span className="flex items-baseline gap-4">
+                    <span className="font-mono text-[11px] text-white/35">0{i + 1}</span>
+                    <span className="text-fog/90 group-hover:text-white font-bold tracking-[-0.03em] transition-colors" style={{ fontSize: "clamp(26px, 6vw, 32px)" }}>
+                      {link.label}
+                    </span>
+                  </span>
+                  <span className="w-8 h-8 rounded-full border border-white/15 flex items-center justify-center group-hover:bg-primary group-hover:border-primary transition-all duration-200">
+                    <MdArrowOutward className="text-white/50 text-sm group-hover:text-white transition-colors" />
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-8">
+            <a
+              href={PAGELENS_URL}
+              target="_blank"
+              rel="noopener"
+              onClick={close}
+              className="w-full flex items-center justify-center gap-2 bg-fog hover:bg-white text-ink font-semibold py-4 rounded-full text-base transition-colors"
+            >
+              Free website audit
+              <MdArrowOutward />
+            </a>
+            <p className="mt-3 text-center text-[13px] text-white/45">Free for everyone. No sign-up.</p>
+          </div>
+        </nav>
+
+        <div className="px-6 pb-8 pt-5 border-t border-white/[0.07]">
+          <p className="font-mono text-[11px] text-white/45 tracking-[0.12em] uppercase mb-5">
+            Digital growth systems for B2B service businesses
+          </p>
+          <div className="flex items-center gap-3">
+            <Link
+              href="https://www.instagram.com/lumixus.studio/"
+              aria-label="Lumixus Studio on Instagram"
+              className="p-2.5 rounded-full border border-white/15 text-white/40 hover:text-white hover:border-white/30 transition-colors"
+            >
+              <FaInstagram className="w-4 h-4" />
+            </Link>
+            <Link
+              href="https://www.facebook.com/profile.php?id=61563258786419"
+              aria-label="Lumixus Studio on Facebook"
+              className="p-2.5 rounded-full border border-white/15 text-white/40 hover:text-white hover:border-white/30 transition-colors"
+            >
+              <FaFacebook className="w-4 h-4" />
+            </Link>
+          </div>
+        </div>
+      </div>
     </>
   );
 };
