@@ -4,10 +4,10 @@
 export const SITE_URL = "https://lumixus-studio.com";
 
 export const SITE_TITLE =
-  "Lumixus Studio | Digital Growth Systems for B2B Service Businesses";
+  "Lumixus Studio | Lead Generation & Marketing Agency for B2B Service Businesses";
 
 export const SITE_DESCRIPTION =
-  "Lumixus builds digital growth systems for B2B service businesses: positioning, conversion-focused websites, content, SEO and lead follow-up that turn your digital presence into a consistent source of leads and customers.";
+  "Lumixus is a marketing agency that helps B2B service businesses get seen, get leads and win clients, with paid ads, landing pages, SEO and lead follow-up run for one goal: more revenue.";
 
 export const BOOKING_URL = "https://cal.com/lumixus-studio/30min";
 

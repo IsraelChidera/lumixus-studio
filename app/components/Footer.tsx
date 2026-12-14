@@ -6,6 +6,7 @@ import { MdMarkEmailRead } from "react-icons/md";
 import CalEmbed from "@/app/components/CalEmbed";
 import Link from "next/link";
 import { BUSINESS, PAGELENS_URL } from "@/app/lib/site";
+import { industries } from "@/app/lib/industries";
 
 // Shown as text so visitors and Google see the same contact details as the
 // Google Business Profile. Empty fields in BUSINESS are skipped.
@@ -28,8 +29,8 @@ const Footer = () => {
                 Prefer to talk it through?
               </h2>
               <p className="mt-5 text-white/50 text-[16px] leading-relaxed max-w-sm">
-                Pick a time for a 30-minute pipeline review. We&apos;ll look at how you
-                win clients today and where the quickest gains are.
+                Pick a time for a 30-minute pipeline review. We&apos;ll look at where your
+                leads come from today and the fastest way to get more.
               </p>
             </div>
             <CalEmbed />
@@ -98,7 +99,7 @@ const Footer = () => {
                 { label: "Services", href: "/#services" },
                 { label: "Client work", href: "/work" },
                 { label: "Process", href: "/#process" },
-                { label: "Free website audit", href: PAGELENS_URL },
+                { label: "Free lead audit", href: PAGELENS_URL },
                 { label: "Journal", href: "/resources" }
               ].map((link) => (
                 <li key={link.href}>
@@ -118,13 +119,23 @@ const Footer = () => {
             <p className="text-sm font-semibold text-fog mb-5">Services</p>
             <ul className="space-y-3">
               {[
-                "Pipeline Audit",
-                "Client Acquisition System",
-                "Pipeline Growth Retainer"
+                "Lead Growth Audit",
+                "Lead Generation System",
+                "Ads & Growth Management"
               ].map((s) => (
                 <li key={s}>
                   <Link href="/#services" className="text-sm text-white/50 hover:text-lilac transition-colors">
                     {s}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <p className="text-sm font-semibold text-fog mt-8 mb-5">Industries</p>
+            <ul className="space-y-3">
+              {industries.map((i) => (
+                <li key={i.slug}>
+                  <Link href={`/industries/${i.slug}`} className="text-sm text-white/50 hover:text-lilac transition-colors">
+                    {i.short}
                   </Link>
                 </li>
               ))}

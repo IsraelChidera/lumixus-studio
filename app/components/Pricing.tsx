@@ -6,23 +6,28 @@ import { BracketLink, SectionLabel, TwoTone } from "@/app/components/Elements/Ed
 const rows = [
   {
     topic: "What you get",
-    typical: "A website, or a batch of posts",
-    lumixus: "A connected system: positioning, site, content, tracking and follow-up",
+    typical: "A website, a batch of posts, or ads nobody watches",
+    lumixus: "A lead engine: ads, pages, search and follow-up working together",
   },
   {
-    topic: "Who builds it",
-    typical: "Handed between a designer, a developer and a content freelancer",
-    lumixus: "Engineer-led, end to end, so nothing falls between vendors",
+    topic: "Who runs it",
+    typical: "Split between a designer, an ads freelancer and a content writer",
+    lumixus: "One team, end to end, so no lead falls between vendors",
   },
   {
     topic: "What gets reported",
     typical: "Traffic, likes and impressions",
-    lumixus: "Qualified enquiries, booked calls and proposals",
+    lumixus: "Leads, cost per lead, booked calls and clients won",
+  },
+  {
+    topic: "Your ad budget",
+    typical: "Set up once, then left running",
+    lumixus: "Tested and optimised; money moves to what brings in leads",
   },
   {
     topic: "After launch",
     typical: "Handover, then silence",
-    lumixus: "Monthly testing, refinement and a pipeline review",
+    lumixus: "Monthly testing, optimisation and a pipeline review",
   },
   {
     topic: "How leads are handled",
@@ -47,12 +52,12 @@ const WhyLumixus = () => {
   return (
     <section className="cv-auto py-24 sm:py-36 bg-ink" id="why">
       <Container>
-        <SectionLabel index="06" label="Why Lumixus" caption="Engineer-led, end to end." />
+        <SectionLabel index="06" label="Why Lumixus" caption="Judged by leads, not likes." />
 
         <div className="mt-14 sm:mt-20 mb-12 sm:mb-16 grid lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] gap-8 lg:gap-20 items-end">
-          <TwoTone lead="Built differently from a typical agency." turn="Here's what changes." />
+          <TwoTone lead="Most agencies sell activity." turn="We're paid to bring you leads." />
           <p className="text-white/55 text-[17px] leading-relaxed max-w-md" data-reveal>
-            If you&apos;ve hired an agency before, this is the difference you&apos;ll notice.
+            If you&apos;ve paid an agency before and couldn&apos;t tell what it brought in, this is the difference.
           </p>
         </div>
 
@@ -125,7 +130,7 @@ const WhyLumixus = () => {
 
         <div className="mt-14 pt-8 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
           <p className="text-white/50 text-[15px]">
-            Want to see where your business is losing qualified prospects? Start with a review.
+            Want to see where your business is losing leads, and money? Start with a free review.
           </p>
           <BracketLink href="#contact">Book a free pipeline review</BracketLink>
         </div>

@@ -57,7 +57,7 @@ export const metadata: Metadata = {
         url: `${SITE_URL}/og-image.png`,
         width: 1200,
         height: 630,
-        alt: "Lumixus Studio - Digital growth systems for B2B service businesses"
+        alt: "Lumixus Studio - Get seen. Get leads. Get paid. Marketing for B2B service businesses"
       }
     ]
   },
@@ -158,7 +158,7 @@ export default function RootLayout({
     },
     image: `${SITE_URL}/og-image.png`,
     description: SITE_DESCRIPTION,
-    slogan: "Digital growth systems for B2B service businesses",
+    slogan: "Get seen. Get leads. Get paid. Marketing for B2B service businesses",
     foundingDate: BUSINESS.foundingDate,
     founder: { "@type": "Person", name: BUSINESS.founder },
     email: BUSINESS.email,
@@ -179,7 +179,9 @@ export default function RootLayout({
     knowsAbout: [
       "B2B lead generation",
       "Conversion rate optimisation",
-      "Website design and development",
+      "Paid advertising management",
+      "Ad campaign optimisation",
+      "Landing page design",
       "Search engine optimisation",
       "Marketing automation",
       "Positioning and messaging"
@@ -197,27 +199,27 @@ export default function RootLayout({
         "@type": "Offer",
         itemOffered: {
           "@type": "Service",
-          name: "Pipeline Audit",
-          serviceType: "Website and marketing audit",
-          description: "A structured review of a business's positioning, website, content and enquiry handling, with a prioritised action plan."
+          name: "Lead Growth Audit",
+          serviceType: "Lead generation and marketing audit",
+          description: "A review of how buyers find a business, its ad spend, landing pages and lead follow-up, with a prioritised plan to get more leads."
         }
       },
       {
         "@type": "Offer",
         itemOffered: {
           "@type": "Service",
-          name: "Client Acquisition System",
-          serviceType: "Conversion-focused website and lead generation system",
-          description: "Messaging, a conversion-focused website, case-study pages, qualifying enquiry forms, CRM, tracking and follow-up automation."
+          name: "Lead Generation System",
+          serviceType: "Lead generation system",
+          description: "Offer and messaging, landing and sales pages, ad campaign setup, lead capture, CRM, instant follow-up and conversion tracking."
         }
       },
       {
         "@type": "Offer",
         itemOffered: {
           "@type": "Service",
-          name: "Pipeline Growth Retainer",
-          serviceType: "SEO, content and marketing retainer",
-          description: "Ongoing authority content, SEO, email nurture and monthly pipeline reporting."
+          name: "Ads & Growth Management",
+          serviceType: "Paid ads management and growth marketing",
+          description: "Ongoing ads management and optimisation, landing page testing, SEO, email nurture and monthly lead and revenue reporting."
         }
       }
     ],
@@ -234,7 +236,7 @@ export default function RootLayout({
     "@id": `${SITE_URL}/#website`,
     url: SITE_URL,
     name: "Lumixus Studio",
-    description: "Digital growth systems for B2B service businesses",
+    description: "Get seen. Get leads. Get paid. Marketing for B2B service businesses",
     publisher: {
       "@id": `${SITE_URL}/#organization`
     },

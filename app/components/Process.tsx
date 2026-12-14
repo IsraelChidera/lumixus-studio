@@ -1,34 +1,44 @@
 import Container from "@/app/components/Elements/Container";
 import { SectionLabel, TwoTone } from "@/app/components/Elements/Editorial";
 
+// The first 90 days, so a buyer knows what happens and when before they
+// sign. Timings are typical, not promised; the footnote says so.
+const firstNinety = [
+  { when: "Day 1", what: "PageLens scan and a diagnosis call: where your leads are leaking today." },
+  { when: "Week 2", what: "Your lead growth plan, with targets for leads and cost per lead agreed together." },
+  { when: "Weeks 3–8", what: "Pages, campaigns, tracking and follow-up go live, quick wins first." },
+  { when: "Every month", what: "A report on leads, cost per lead and calls booked, checked against your PageLens baseline." },
+  { when: "Day 90", what: "A full review: what to scale, what to cut, and where to put the next dollar." },
+];
+
 const steps = [
   {
     title: "Diagnose",
     duration: "Weeks 1–2",
     description:
-      "How clients find you today, what your website and content say, and where enquiries drop off or go cold.",
-    output: "Pipeline Audit report",
+      "A PageLens scan plus a review of where your leads come from today, where they're lost, and what each new client is worth to you.",
+    output: "Lead Growth Audit report",
   },
   {
-    title: "Position",
+    title: "Plan",
     duration: "Weeks 2–3",
     description:
-      "Who you serve, what you solve and why you're the safer choice, turned into messaging every page is built on.",
-    output: "Messaging framework",
+      "Who to target, what to offer them and which channels will reach them fastest: ads, search, outreach or all three.",
+    output: "Lead growth plan",
   },
   {
-    title: "Build",
+    title: "Launch",
     duration: "Weeks 3–8",
     description:
-      "Website, case-study pages, qualifying enquiry form, tracking and follow-up, with you reviewing at every stage.",
-    output: "Live acquisition system",
+      "Landing pages, campaigns, lead capture, tracking and follow-up, built and switched on, with you reviewing at every stage.",
+    output: "Live lead engine",
   },
   {
-    title: "Grow",
+    title: "Scale",
     duration: "Ongoing",
     description:
-      "We publish, test and refine, and report every month on qualified enquiries, booked calls and proposals.",
-    output: "Monthly pipeline report",
+      "We test, optimise and put more budget behind what works, and report every month on leads, cost per lead and clients won.",
+    output: "Monthly leads & revenue report",
   },
 ];
 
@@ -119,8 +129,8 @@ const Cycle = () => {
       </div>
       {/* Name plate */}
       <div className="bg-fog text-ink text-center px-6 py-5 rounded-t-[50%_40%]">
-        <p className="text-[17px] font-medium tracking-tight">One team, end to end</p>
-        <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.2em] text-ink/55">Strategy · Design · Engineering</p>
+        <p className="text-[17px] font-medium tracking-tight">The Lead Engine</p>
+        <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.2em] text-ink/55">Powered by PageLens · One team, end to end</p>
       </div>
     </div>
   );
@@ -130,12 +140,13 @@ const Process = () => {
   return (
     <section id="process" className="cv-auto py-24 sm:py-36 bg-ink relative overflow-hidden">
       <Container className="relative z-10">
-        <SectionLabel index="04" label="How we work" caption="Clarity before code." />
+        <SectionLabel index="04" label="The Lead Engine" caption="A plan before a single dollar of spend." />
 
         <div className="mt-14 sm:mt-20 mb-14 sm:mb-20 grid lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] gap-8 lg:gap-20 items-end">
-          <TwoTone lead="From first call to a steady pipeline." turn="Four stages, each with an output." />
+          <TwoTone lead="The Lumixus Lead Engine." turn="Four stages, powered by PageLens." />
           <p className="text-white/55 text-[17px] leading-relaxed max-w-md" data-reveal>
-            You always know what you&apos;re getting and when, and every stage ends with something you can review.
+            Every engagement starts with a PageLens scan of where you&apos;re losing leads, and every monthly report
+            measures against it. You always know what you&apos;re getting, and when.
           </p>
         </div>
 
@@ -148,6 +159,35 @@ const Process = () => {
           {steps.map((s, i) => (
             <Step key={s.title} i={i} />
           ))}
+        </div>
+
+        {/* What the first 90 days look like */}
+        <div className="mt-24 sm:mt-32">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <h3 className="text-[26px] sm:text-[32px] font-medium tracking-[-0.03em] text-fog" data-reveal>
+              Your first 90 days
+            </h3>
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/40" data-reveal>
+              Typical timeline · Lead Generation System
+            </p>
+          </div>
+          <ol className="mt-10 grid sm:grid-cols-2 lg:grid-cols-5 border-t border-white/10" data-stagger>
+            {firstNinety.map((m, i) => (
+              <li
+                key={m.when}
+                data-stagger-item
+                className={`relative pt-8 pb-6 pr-6 ${i > 0 ? "lg:border-l lg:pl-6" : ""} border-white/10`}
+              >
+                <span className="absolute -top-[5px] left-0 h-2.5 w-2.5 rounded-full bg-lilac shadow-[0_0_12px_rgba(167,169,255,0.8)]" aria-hidden="true" />
+                <p className="font-mono text-[12px] uppercase tracking-[0.16em] text-lilac">{m.when}</p>
+                <p className="mt-3 text-[15px] leading-relaxed text-white/65">{m.what}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-6 max-w-3xl text-[13px] leading-relaxed text-white/40">
+            Timings depend on scope and how quickly we get access and approvals. Results depend on your market, offer
+            and budget, so we agree targets with you up front and never promise lead numbers we can&apos;t stand behind.
+          </p>
         </div>
       </Container>
     </section>

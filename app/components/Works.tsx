@@ -148,7 +148,7 @@ const Works = () => (
       <SectionLabel index="03" label="Selected work" caption="Before. After. Evidence." />
 
       <div className="mt-14 sm:mt-20 grid lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] gap-8 lg:gap-20 items-end mb-14 sm:mb-20">
-        <TwoTone lead="Work that brings in business." turn="Not just nicer websites." />
+        <TwoTone lead="Work that brings in business." turn="Measured in leads and sales." />
         <p className="text-white/55 text-[17px] leading-relaxed max-w-md" data-reveal>
           Each project started with a business problem and ends with something you can check: a live site, an
           archived before, or a result the client shared from their own data.

@@ -5,7 +5,7 @@ import { BUSINESS } from "@/app/lib/site";
 
 // A person behind the system. B2B buyers hire people they trust, so this
 // section breaks the grid on purpose: a tall portrait, a letter in the serif
-// voice, and a name to talk to. Swap /founder.jpg for a final portrait.
+// voice, and a name to talk to. Portrait: /founder.png.
 const Founder = () => (
   <section id="founder" className="cv-auto py-24 sm:py-36 bg-ink-2 border-y border-white/[0.06]">
     <Container>
@@ -13,7 +13,7 @@ const Founder = () => (
         <figure className="relative max-w-[440px] w-full mx-auto lg:mx-0" data-reveal>
           <div className="relative z-10 aspect-[4/5] rounded-[24px] overflow-hidden ring-1 ring-white/10">
             <Image
-              src="/founder.jpg"
+              src="/founder.png"
               alt={`${BUSINESS.founder}, founder of ${BUSINESS.name}`}
               fill
               sizes="(max-width: 1024px) 90vw, 440px"
@@ -45,16 +45,16 @@ const Founder = () => (
             style={{ fontSize: "clamp(28px, 3.2vw, 46px)", lineHeight: 1.12 }}
             data-reveal
           >
-            &ldquo;Most of the websites I was asked to fix looked fine. They just didn&apos;t bring in work.{" "}
+            &ldquo;Most business owners I meet are brilliant at what they do. Not enough of the right people know it.{" "}
             <span className="italic text-white/50">
-              The problem was never the design alone. Nobody had connected the site to the message, the content and the
-              follow-up.&rdquo;
+              Being good isn&apos;t enough if buyers can&apos;t find you. Leads are what turn good work into a growing
+              business.&rdquo;
             </span>
           </blockquote>
           <div className="mt-10 space-y-5 text-white/60 text-[17px] leading-relaxed max-w-xl" data-reveal>
             <p>
-              I started Lumixus in {BUSINESS.foundingDate} to build that connection: one system, planned and engineered
-              by the same team, and judged by the enquiries it brings in.
+              I started Lumixus in {BUSINESS.foundingDate} to fix that: get businesses seen, bring in leads and turn
+              them into clients, with one team running it end to end and judged by the leads and revenue it brings in.
             </p>
             <p>When you work with us, you talk to the people doing the work, me included.</p>
           </div>

@@ -17,7 +17,7 @@ export const CHECKLIST: ChecklistArea[] = [
     id: "message",
     title: "Message & positioning",
     why: "If a buyer can't tell in seconds who you help and why you're the safer choice, nothing further down the page gets read.",
-    fix: "Positioning and messaging, part of the Client Acquisition System",
+    fix: "Positioning and messaging, part of the Lead Generation System",
     items: [
       { id: "m1", text: "A first-time visitor can tell within five seconds who you serve and what problem you solve." },
       { id: "m2", text: "Your homepage headline names an outcome for the client, not just a service (\"we do web design\")." },
@@ -30,7 +30,7 @@ export const CHECKLIST: ChecklistArea[] = [
     id: "conversion",
     title: "Conversion path",
     why: "Interested visitors leave when the next step is unclear, slow or asks too much too soon.",
-    fix: "Conversion-focused website, part of the Client Acquisition System",
+    fix: "Conversion-focused website, part of the Lead Generation System",
     items: [
       { id: "c1", text: "Every page has one obvious next step: book a call, request a quote or start an audit." },
       { id: "c2", text: "Your enquiry form asks only what you need to qualify a lead (seven fields or fewer)." },
@@ -43,7 +43,7 @@ export const CHECKLIST: ChecklistArea[] = [
     id: "proof",
     title: "Trust & proof",
     why: "B2B buyers are spending real money and putting their own reputation on the line. Proof is what lets them justify choosing you.",
-    fix: "Case-study pages and proof, part of the Client Acquisition System",
+    fix: "Case-study pages and proof, part of the Lead Generation System",
     items: [
       { id: "p1", text: "At least one case study shows a client's problem, what you did and what changed." },
       { id: "p2", text: "Testimonials name a real person, their role and their company." },
@@ -56,7 +56,7 @@ export const CHECKLIST: ChecklistArea[] = [
     id: "visibility",
     title: "Search & Google visibility",
     why: "Buyers check Google before they reply to you. If you're hard to find or your details don't match, you lose trust you never knew you had.",
-    fix: "Search & Authority Growth, through the Pipeline Growth Retainer",
+    fix: "SEO and content, through Ads & Growth Management",
     items: [
       { id: "v1", text: "You have a verified Google Business Profile with the right categories, services and hours." },
       { id: "v2", text: "Your business name, phone number and location match exactly on your site and every profile." },
@@ -69,7 +69,7 @@ export const CHECKLIST: ChecklistArea[] = [
     id: "followup",
     title: "Lead handling & follow-up",
     why: "Most lost deals aren't lost to competitors. They go cold because nobody followed up quickly enough.",
-    fix: "CRM and follow-up automation, part of the Client Acquisition System",
+    fix: "CRM and follow-up automation, part of the Lead Generation System",
     items: [
       { id: "f1", text: "Every enquiry gets a personal reply within one business day." },
       { id: "f2", text: "New enquiries land in one place (a CRM or a shared sheet), not scattered across inboxes." },

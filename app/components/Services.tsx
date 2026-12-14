@@ -8,41 +8,57 @@ import { SectionLabel, TwoTone } from "@/app/components/Elements/Editorial";
 const services = [
   {
     stage: "Start here",
-    title: "Pipeline Audit",
-    bestFor: "Businesses that want a clear diagnosis before committing budget",
+    title: "Lead Growth Audit",
+    bestFor: "Businesses that want to know where leads and money are leaking before spending more",
     timeline: "1–2 weeks",
     description:
-      "A structured review of how you win clients online today, with a prioritised list of what's costing you qualified conversations.",
-    includes: ["Positioning review", "Website & conversion audit", "Enquiry-handling review", "Prioritised action plan"],
+      "We trace how buyers find you, what happens when they land and what happens after they enquire, then show you exactly where leads, and money, are being lost.",
+    includes: [
+      "Full PageLens scan & report",
+      "Visibility & search review",
+      "Ad account & spend review",
+      "Landing page & conversion audit",
+      "Lead follow-up review",
+      "Prioritised plan to get more leads",
+    ],
     note: "Fee credited if you go on to the full build",
+    cta: "Ask about the audit",
     featured: false,
   },
   {
-    stage: "The core system",
-    title: "Client Acquisition System",
-    bestFor: "Businesses whose website doesn't explain their value or produce enquiries",
+    stage: "The core engine",
+    title: "Lead Generation System",
+    bestFor: "Businesses that need a steady flow of qualified leads, not more guesswork",
     timeline: "4–8 weeks",
     description:
-      "A fixed-scope build that turns your digital presence into a path from first visit to booked call, and stops leads going cold.",
+      "We build the engine that brings leads in and stops them going cold: the offer, the pages, the campaigns and the follow-up, connected and tracked.",
     includes: [
-      "Messaging & positioning",
-      "Conversion-focused website",
-      "Case-study pages",
-      "Qualifying enquiry form",
-      "CRM, tracking & follow-up automation",
+      "Offer & messaging that sells",
+      "High-converting landing & sales pages",
+      "Ad campaign setup, where it fits",
+      "Lead capture & qualifying forms",
+      "CRM, instant follow-up & conversion tracking",
     ],
-    note: "One-time project, fixed scope",
+    note: "One-time project, fixed scope. Ad spend paid separately",
+    cta: "Book a free pipeline review",
     featured: true,
   },
   {
-    stage: "Keep growing",
-    title: "Pipeline Growth Retainer",
-    bestFor: "Businesses ready to build steady inbound demand month after month",
+    stage: "Scale",
+    title: "Ads & Growth Management",
+    bestFor: "Businesses ready to put budget behind what works and grow month after month",
     timeline: "Monthly",
     description:
-      "Ongoing work that keeps qualified prospects coming in after launch, reported against enquiries, calls and proposals.",
-    includes: ["LinkedIn & authority content", "SEO & insight pages", "Email nurture", "Monthly pipeline report"],
+      "We run and optimise your ads, test your pages and grow your search presence every month, so leads keep coming and your cost per lead keeps falling.",
+    includes: [
+      "Ads management & optimisation",
+      "Landing page & creative testing",
+      "SEO & content",
+      "Email nurture",
+      "Monthly leads, cost-per-lead & revenue report",
+    ],
     note: "Reviewed every month, ad spend billed separately",
+    cta: "Ask about ads management",
     featured: false,
   },
 ];
@@ -66,13 +82,13 @@ const Services = () => {
   return (
     <section id="services" className="cv-auto py-24 sm:py-36 bg-fog text-ink">
       <Container>
-        <SectionLabel tone="light" index="02" label="Ways to work" caption="Diagnose. Build. Grow." />
+        <SectionLabel tone="light" index="02" label="Ways to work" caption="Find the leaks. Build the engine. Scale." />
 
         <div className="mt-14 sm:mt-20 grid lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] gap-8 lg:gap-20 items-end mb-14 sm:mb-20">
-          <TwoTone tone="light" lead="Three ways to work with us." turn="Each one builds on the last." />
+          <TwoTone tone="light" lead="Three ways to get more leads." turn="Start wherever you are." />
           <p className="text-ink/60 text-[17px] leading-relaxed max-w-md" data-reveal>
-            Start with a diagnosis, fix the foundations, then keep the pipeline growing. Every engagement has a
-            fixed scope and a clear output.
+            Not sure where you&apos;re losing leads? Start with the audit. Ready for leads now? We build the engine,
+            then run and scale it. Every engagement has a clear scope and is reported in leads, not likes.
           </p>
         </div>
 
@@ -136,7 +152,7 @@ const Services = () => {
                       f ? "bg-fog text-ink hover:bg-white" : "bg-ink/[0.06] text-ink hover:bg-primary hover:text-white"
                     }`}
                   >
-                    {f ? "Book a free pipeline review" : `Ask about the ${s.title.split(" ").slice(-1)[0].toLowerCase()}`}
+                    {s.cta}
                     <MdArrowOutward aria-hidden="true" />
                   </Link>
                 </div>

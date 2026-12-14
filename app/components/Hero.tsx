@@ -1,16 +1,19 @@
 import Container from "@/app/components/Elements/Container";
 import { BracketLink } from "@/app/components/Elements/Editorial";
 import AuditForm from "@/app/components/AuditForm";
+import ProofStrip from "@/app/components/ProofStrip";
+
+const CHANNELS = ["Paid ads", "Ad optimisation", "Landing & sales pages", "SEO", "Lead follow-up & automation"];
 
 const CHECKS = [
-  { label: "Conversion & UX", note: "Calls to action, forms, trust" },
-  { label: "SEO", note: "Titles, structure, indexing" },
-  { label: "Performance", note: "Load speed, Core Web Vitals" },
-  { label: "Accessibility", note: "Contrast, labels, keyboard" },
+  { label: "Can buyers find you?", note: "SEO and search visibility" },
+  { label: "Do visitors become leads?", note: "Calls to action, forms, trust" },
+  { label: "Are slow pages losing people?", note: "Load speed, Core Web Vitals" },
+  { label: "Can every buyer act?", note: "Accessibility" },
 ];
 
-// Hero for a sales page: the headline sells the outcome, the free PageLens
-// audit is the main action, and a call is the fallback. On large screens an
+// Hero for a sales page. The headline is the whole promise (seen, leads,
+// paid), the paragraph names the buyer's pain, the channels show how, the free PageLens audit is the first step and a call is the fallback. On large screens an
 // illustrated scan sits beside it. The scan is CSS only, decorative, and
 // labelled as an illustration, so it never passes for real results.
 const Hero = () => (
@@ -27,7 +30,7 @@ const Hero = () => (
     />
 
     <Container>
-      <div className="grid items-center gap-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16 pt-28 sm:pt-36 lg:pt-[min(10rem,18svh)] pb-20 sm:pb-28">
+      <div className="grid items-center gap-14 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16 pt-28 sm:pt-32 lg:pt-[min(8.5rem,15svh)] pb-20 sm:pb-28">
         {/* Copy and the action */}
         <div>
           <a
@@ -41,20 +44,19 @@ const Hero = () => (
               <span className="pulse-ring absolute inline-flex h-full w-full rounded-full bg-emerald-400" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
             </span>
-            <span className="sm:hidden">Audit any website in seconds</span>
-            <span className="hidden sm:inline">PageLens audits any website in seconds</span>
+            <span className="sm:hidden">Find your lost leads</span>
+            <span className="hidden sm:inline">PageLens shows where you&apos;re losing leads</span>
           </a>
 
           {/* The headline paints immediately: no entrance animation, so LCP isn't held back. */}
           <h1
-            className="mt-7 font-medium tracking-[-0.04em] text-fog"
-            style={{ fontSize: "clamp(40px, 5.6vw, 76px)", lineHeight: 1.0 }}
+            className="mt-6 font-medium tracking-[-0.04em] text-fog"
+            style={{ fontSize: "clamp(40px, 4.6vw, 68px)", lineHeight: 1.02 }}
           >
-            <span className="block [text-wrap:balance]">Find out why your website</span>
-            <span className="block [text-wrap:balance]">
-              isn&apos;t{" "}
+            <span className="block sm:whitespace-nowrap">Get seen. Get leads.</span>
+            <span className="block sm:whitespace-nowrap">
               <span className="hero-shine font-serif italic font-normal tracking-[-0.015em] text-[1.06em]">
-                winning clients.
+                Get paid.
               </span>
             </span>
           </h1>
@@ -63,13 +65,20 @@ const Hero = () => (
             className="fx-up mt-6 sm:mt-7 max-w-[34rem] text-[16px] sm:text-[18px] leading-[1.6] text-white/60"
             style={{ ["--d" as string]: "0.1s" }}
           >
-            Paste your URL and get a free audit of your site&apos;s UX, SEO, accessibility and performance, with
-            clear fixes ranked by impact. Then, if you want, we&apos;ll build them for you.
+            You&apos;re good at what you do. But if buyers can&apos;t find you, they can&apos;t hire you. Lumixus gets
+            B2B service businesses seen, brings in qualified leads and helps turn them into revenue.
           </p>
 
-          <div className="fx-up mt-8 sm:mt-10 max-w-xl" style={{ ["--d" as string]: "0.2s" }}>
+          <p className="fx-up mt-5 max-w-[36rem] font-mono text-[11px] uppercase leading-relaxed tracking-[0.14em] text-white/40" style={{ ["--d" as string]: "0.15s" }}>
+            With {CHANNELS.join(" · ")}
+          </p>
+
+          <div className="fx-up mt-8 sm:mt-9 max-w-xl" style={{ ["--d" as string]: "0.2s" }}>
+            <p className="mb-3 text-[15px] text-fog">
+              Start free: <span className="text-white/55">find out where you&apos;re losing leads right now.</span>
+            </p>
             <div className="hero-form relative rounded-[28px] p-2 sm:p-2.5">
-              <AuditForm id="hero-audit-url" buttonLabel="Get my free audit" placement="hero" variant="hero" />
+              <AuditForm id="hero-audit-url" buttonLabel="Find my lost leads" placement="hero" variant="hero" />
             </div>
             <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-[13px] text-white/50">
               {["100% free", "No sign-up", "Results in seconds"].map((item) => (
@@ -81,13 +90,14 @@ const Hero = () => (
                 </li>
               ))}
             </ul>
+            <ProofStrip className="mt-5" />
           </div>
 
           <div
             className="fx-up mt-9 flex flex-wrap items-center gap-x-5 gap-y-2 text-[14px] text-white/45"
             style={{ ["--d" as string]: "0.3s" }}
           >
-            <span>Rather talk it through?</span>
+            <span>Want more leads now?</span>
             <BracketLink href="#contact">Book a free 30-minute pipeline review</BracketLink>
           </div>
         </div>
@@ -156,7 +166,7 @@ const Hero = () => (
           {/* Floating badge */}
           <div className="hero-float-2 absolute -right-6 -top-7 rounded-xl border border-white/10 bg-ink/90 px-4 py-3 shadow-2xl backdrop-blur-xl" aria-hidden="true">
             <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/40">4 areas checked</p>
-            <p className="mt-0.5 text-[14px] font-medium text-fog">Clear, prioritised fixes</p>
+            <p className="mt-0.5 text-[14px] font-medium text-fog">Fixes ranked by lead impact</p>
           </div>
 
           <figcaption className="mt-5 text-center font-mono text-[11px] uppercase tracking-[0.2em] text-white/35">

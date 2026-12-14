@@ -168,7 +168,7 @@ const BookACall = () => {
         <SectionLabel index="09" label="Contact" caption="We reply within one business day." />
 
         <div className="mt-14 sm:mt-20 mb-14 sm:mb-16">
-          <TwoTone lead="Got a leaky pipeline?" turn="Let's make it predictable." size="clamp(34px, 4.6vw, 64px)" />
+          <TwoTone lead="Ready for more leads?" turn="Let's fill your pipeline." size="clamp(34px, 4.6vw, 64px)" />
         </div>
 
         <div className="crop grid lg:grid-cols-5 gap-16 items-start p-6 sm:p-12" data-reveal>

@@ -83,7 +83,7 @@ const Navbar = () => {
             className="group hidden lg:inline-flex items-center gap-1 rounded-full bg-fog hover:bg-white text-ink font-mono text-[12px] px-4 py-2.5 transition-colors"
           >
             <span className="text-ink/40">[</span>
-            <span className="px-1">Free website audit</span>
+            <span className="px-1">Free lead audit</span>
             <span className="transition-transform group-hover:translate-x-0.5" aria-hidden="true">
               →
             </span>
@@ -169,7 +169,7 @@ const Navbar = () => {
               onClick={close}
               className="w-full flex items-center justify-center gap-2 bg-fog hover:bg-white text-ink font-semibold py-4 rounded-full text-base transition-colors"
             >
-              Free website audit
+              Free lead audit
               <MdArrowOutward />
             </a>
             <p className="mt-3 text-center text-[13px] text-white/45">Free for everyone. No sign-up.</p>
@@ -178,7 +178,7 @@ const Navbar = () => {
 
         <div className="px-6 pb-8 pt-5 border-t border-white/[0.07]">
           <p className="font-mono text-[11px] text-white/45 tracking-[0.12em] uppercase mb-5">
-            Digital growth systems for B2B service businesses
+            Get seen. Get leads. Get paid.
           </p>
           <div className="flex items-center gap-3">
             <Link

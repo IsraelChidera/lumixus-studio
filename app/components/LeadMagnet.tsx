@@ -3,14 +3,14 @@ import { BracketLink, SectionLabel, TwoTone } from "@/app/components/Elements/Ed
 import Lottie from "@/app/components/Lottie";
 import AuditForm from "@/app/components/AuditForm";
 
-const AREAS = ["Conversion", "SEO", "Speed", "Accessibility"];
+const AREAS = ["Visibility", "Conversion", "Speed", "Accessibility"];
 
 // The free PageLens audit, offered mid-page to visitors who've seen the work
 // but aren't ready to book a call. The ring is an illustration, labelled as such.
 const LeadMagnet = () => (
   <section className="cv-auto py-24 sm:py-36 bg-ink" id="audit">
     <Container>
-      <SectionLabel index="05" label="Free tool" caption="Results in under a minute." />
+      <SectionLabel index="05" label="Free tool" caption="Free for everyone. Results in seconds." />
 
       <div className="crop mt-14 sm:mt-20 grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-12 lg:gap-20 items-center p-8 sm:p-14">
         <div className="relative mx-auto w-full max-w-[340px]" data-reveal>
@@ -20,10 +20,11 @@ const LeadMagnet = () => (
         </div>
 
         <div>
-          <TwoTone lead="Still scrolling?" turn="Audit your site in seconds." size="clamp(30px, 3.6vw, 48px)" />
+          <TwoTone lead="Where are you losing leads?" turn="Find out free, in seconds." size="clamp(30px, 3.6vw, 48px)" />
           <p className="mt-6 text-white/55 text-[17px] leading-relaxed max-w-lg" data-reveal>
-            Paste your URL and PageLens, our free audit tool, checks your site&apos;s UX, SEO, accessibility and
-            performance, then gives you clear fixes ranked by impact.
+            Paste your URL and PageLens, our free audit tool, checks what stops visitors becoming leads: whether
+            buyers can find you, how fast you load, how clearly you ask for the enquiry and whether everyone can use
+            your site. You get fixes ranked by impact.
           </p>
           <ul className="mt-8 flex flex-wrap gap-2" data-reveal>
             {AREAS.map((area) => (

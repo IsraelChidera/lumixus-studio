@@ -38,7 +38,7 @@ export default function WorkPage() {
             className="mt-5 font-bold text-white max-w-4xl"
             style={{ fontSize: "clamp(40px, 6vw, 80px)", letterSpacing: "-0.04em", lineHeight: 1.02 }}
           >
-            What changed when the website started doing its job.
+            What changed when marketing started bringing in business.
           </h1>
           <p className="mt-6 text-white/60 text-[17px] sm:text-[19px] leading-relaxed max-w-2xl">
             Each story shows where the business started, what we changed and why, and what happened next. Every
