@@ -2,6 +2,7 @@ import Container from "@/app/components/Elements/Container";
 import { BracketLink } from "@/app/components/Elements/Editorial";
 import AuditForm from "@/app/components/AuditForm";
 import ProofStrip from "@/app/components/ProofStrip";
+import { BOOKING_URL } from "@/app/lib/site";
 
 const CHANNELS = ["Paid ads", "Ad optimisation", "Landing & sales pages", "SEO", "Lead follow-up & automation"];
 
@@ -98,7 +99,7 @@ const Hero = () => (
             style={{ ["--d" as string]: "0.3s" }}
           >
             <span>Want more leads now?</span>
-            <BracketLink href="#contact">Book a free 30-minute pipeline review</BracketLink>
+            <BracketLink href={BOOKING_URL} external>Book a free 30-minute pipeline review</BracketLink>
           </div>
         </div>
 

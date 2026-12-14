@@ -1,4 +1,5 @@
 import Container from "@/app/components/Elements/Container";
+import { BOOKING_URL } from "@/app/lib/site";
 import { BracketLink, SectionLabel, TwoTone } from "@/app/components/Elements/Editorial";
 
 // "Why Lumixus" as a straight comparison: buyers have usually tried an agency
@@ -132,7 +133,7 @@ const WhyLumixus = () => {
           <p className="text-white/50 text-[15px]">
             Want to see where your business is losing leads, and money? Start with a free review.
           </p>
-          <BracketLink href="#contact">Book a free pipeline review</BracketLink>
+          <BracketLink href={BOOKING_URL} external>Book a free pipeline review</BracketLink>
         </div>
       </Container>
     </section>

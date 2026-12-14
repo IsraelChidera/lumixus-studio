@@ -5,7 +5,7 @@ import Link from "next/link";
 import logo from "@/public/logo-white.png";
 import { FaBarsStaggered, FaFacebook, FaInstagram, FaXmark } from "react-icons/fa6";
 import { MdArrowOutward } from "react-icons/md";
-import { PAGELENS_URL } from "@/app/lib/site";
+import { BOOKING_URL, PAGELENS_URL } from "@/app/lib/site";
 
 const navLinks = [
   { label: "Services", href: "/#services" },
@@ -173,6 +173,16 @@ const Navbar = () => {
               <MdArrowOutward />
             </a>
             <p className="mt-3 text-center text-[13px] text-white/45">Free for everyone. No sign-up.</p>
+            <a
+              href={BOOKING_URL}
+              target="_blank"
+              rel="noopener"
+              onClick={close}
+              className="mt-6 w-full flex items-center justify-center gap-2 border border-white/15 hover:border-white/35 text-fog hover:text-white font-semibold py-4 rounded-full text-base transition-colors"
+            >
+              Book a 30-minute call
+              <MdArrowOutward />
+            </a>
           </div>
         </nav>
 

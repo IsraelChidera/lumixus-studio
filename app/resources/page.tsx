@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SITE_URL } from "@/app/lib/site";
+import { SITE_URL, PAGELENS_URL } from "@/app/lib/site";
 import Link from "next/link";
 import React from "react";
 import Container from "@/app/components/Elements/Container";
@@ -102,27 +102,29 @@ const page = () => {
       {/* Resources grid */}
       <section className="py-20">
         <Container>
-          {/* Featured: the checklist lead magnet */}
-          <Link
-            href="/checklist"
+          {/* Featured: the free PageLens audit */}
+          <a
+            href={PAGELENS_URL}
+            target="_blank"
+            rel="noopener"
             className="group max-w-5xl mx-auto mb-7 grid md:grid-cols-[minmax(0,1fr)_auto] gap-6 items-center rounded-2xl bg-dark p-8 sm:p-10 relative overflow-hidden"
           >
             <div className="absolute -right-20 -top-20 w-72 h-72 rounded-full bg-primary/30 blur-3xl pointer-events-none" />
             <div className="relative">
-              <span className="inline-flex text-xs font-semibold text-[#a7a9ff] mb-3">Free tool · about 10 minutes</span>
+              <span className="inline-flex text-xs font-semibold text-[#a7a9ff] mb-3">Free tool · results in seconds</span>
               <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight leading-snug">
-                The B2B Digital Presence Checklist
+                PageLens: find where your website loses leads
               </h2>
               <p className="mt-3 text-white/60 text-[15px] leading-relaxed max-w-xl">
-                30 yes-or-no checks across your message, website, proof, Google visibility, follow-up and measurement.
-                See your score instantly and which gap to close first.
+                Paste your URL and get a free audit of what stops visitors becoming leads: visibility, speed, how clearly
+                you ask for the enquiry, and accessibility. Fixes ranked by impact. No sign-up.
               </p>
             </div>
             <span className="relative inline-flex items-center justify-center gap-2 bg-primary group-hover:bg-secondary text-white font-semibold py-3.5 px-6 rounded-full text-sm transition-colors whitespace-nowrap">
-              Score your website
+              Audit my website
               <MdArrowOutward className="text-base" />
             </span>
-          </Link>
+          </a>
 
           <div className="grid md:grid-cols-2 gap-7 max-w-5xl mx-auto">
             {resources.map((resource) => (

@@ -38,7 +38,7 @@ The primary category carries the most weight. Don't add categories for work you 
 
 ### Description (749 characters max)
 
-> Lumixus Studio builds digital growth systems for B2B service businesses: consultancies, agencies and professional and business services firms that want their digital presence to bring in qualified enquiries, not just traffic. We combine positioning and messaging, conversion-focused website design and development, SEO, and lead follow-up automation into one system, then report on what matters: enquiries, booked calls and proposals. Work usually starts with a free 30-minute pipeline review or a Pipeline Audit. Founded in 2022 by Israel Chidera Edeh, a software engineer and digital marketer. See client case studies and a free 30-point digital presence checklist at lumixus-studio.com.
+> Lumixus Studio builds digital growth systems for B2B service businesses: consultancies, agencies and professional and business services firms that want their digital presence to bring in qualified enquiries, not just traffic. We combine positioning and messaging, conversion-focused website design and development, SEO, and lead follow-up automation into one system, then report on what matters: enquiries, booked calls and proposals. Work usually starts with a free 30-minute pipeline review or a Pipeline Audit. Founded in 2022 by Israel Chidera Edeh, a software engineer and digital marketer. See client case studies and run a free PageLens website audit at lumixus-studio.com.
 
 ### Services (add each one with its description)
 
@@ -69,7 +69,7 @@ Add real images only. Stock photos add nothing and can be removed by Google.
 
 3. Reply to every review within 48 hours, mentioning the service by name where it fits naturally.
 4. Never offer incentives or ask only happy clients through a filter ("review gating"). Both break Google's rules.
-5. Target: 10+ reviews in the first 90 days, then at least one new review a month (this is also item v3 on the checklist).
+5. Target: 10+ reviews in the first 90 days, then at least one new review a month.
 
 ## 5. Posts (one a week)
 
@@ -77,11 +77,11 @@ Posts keep the profile active and give buyers a reason to click. Each one links 
 
 | Week | Post | Link |
 |---|---|---|
-| 1 | Free 30-point B2B Digital Presence Checklist | `/checklist` |
+| 1 | Free PageLens audit: see where your website loses leads | PageLens link |
 | 2 | Case study: Najec FMCG, from a consumer snack page to a B2B supplier site | `/work/najec-fmcg` |
 | 3 | Case study: WeRunAm, building trust into a quote-first errand and logistics platform | `/work/werunam` |
 | 4 | Case study: CLWCF, fixing a broken first impression for a children's cancer charity | `/work/clwcf` |
-| 5+ | One tip from a checklist area, plus "Book a free pipeline review" | `/checklist` or booking link |
+| 5+ | One lead-generation tip, plus "Book a free pipeline review" | booking link |
 
 ## 6. Consistency checklist (NAP)
 

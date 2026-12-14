@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import type { ChecklistSummary, LeadInput, LeadResponse } from "@/app/lib/leads";
+import type { LeadInput, LeadResponse } from "@/app/lib/leads";
 
 // Leads are validated here on the server, then forwarded to a Google Apps
 // Script web app that writes them to the Leads sheet, emails you an alert and
@@ -25,26 +25,6 @@ const cleanMessage = (value: unknown) =>
   typeof value === "string" ? value.replace(/\r\n/g, "\n").trim().slice(0, 4000) : "";
 
 const json = (body: LeadResponse, status = 200) => NextResponse.json(body, { status });
-
-const num = (value: unknown, max: number) =>
-  typeof value === "number" && Number.isFinite(value) ? Math.min(Math.max(Math.round(value), 0), max) : 0;
-
-// Rebuilt field by field so only the expected shape is forwarded.
-const cleanChecklist = (value: unknown): ChecklistSummary | undefined => {
-  if (!value || typeof value !== "object") return undefined;
-  const c = value as Partial<ChecklistSummary>;
-  return {
-    score: num(c.score, 100),
-    total: num(c.total, 100),
-    band: clean(c.band, 80),
-    areas: (Array.isArray(c.areas) ? c.areas : []).slice(0, 10).map((a) => ({
-      title: clean(a?.title, 80),
-      score: num(a?.score, 20),
-      max: num(a?.max, 20),
-    })),
-    gaps: (Array.isArray(c.gaps) ? c.gaps : []).slice(0, 12).map((g) => clean(g, 200)).filter(Boolean),
-  };
-};
 
 const makeLeadId = () => {
   const d = new Date();
@@ -79,9 +59,8 @@ export async function POST(request: Request) {
     page: clean(raw.page, 500),
     referrer: clean(raw.referrer, 500),
     utm: clean(raw.utm, 500),
-    source: raw.source === "checklist" ? "checklist" : "contact",
+    source: "contact",
   };
-  const checklist = lead.source === "checklist" ? cleanChecklist(raw.checklist) : undefined;
 
   const fieldErrors: Record<string, string> = {};
   if (!lead.fullName) fieldErrors.fullName = "Full name is required.";
@@ -100,7 +79,6 @@ export async function POST(request: Request) {
     leadId,
     receivedAt: new Date().toISOString(),
     ...lead,
-    ...(checklist && { checklist }),
     // Field names the original sheet script expects, so the fallback keeps working.
     date: new Date().toLocaleString("en-GB", { timeZone: "Africa/Lagos" }),
     businessName: lead.business,
@@ -134,7 +112,7 @@ export async function POST(request: Request) {
     // replied with plain "Success", so a non-JSON 200 still counts as saved.
     const text = await res.text();
     let autoReply = false;
-    let body: { ok?: boolean; error?: string; autoReply?: boolean; autoReplyKind?: string } | null = null;
+    let body: { ok?: boolean; error?: string; autoReply?: boolean } | null = null;
     try {
       body = JSON.parse(text);
     } catch {
@@ -144,7 +122,7 @@ export async function POST(request: Request) {
     if (!body && /<html/i.test(text)) throw new Error("Webhook returned an HTML error page");
     if (body?.autoReply === true) autoReply = true;
 
-    return json({ ok: true, leadId, autoReply, autoReplyKind: autoReply ? clean(body?.autoReplyKind, 40) : "" });
+    return json({ ok: true, leadId, autoReply });
   } catch (error) {
     // Logged in Netlify's function logs so a failed lead is never silent.
     console.error("[leads] delivery failed", { leadId, email: lead.email, business: lead.business, error: String(error) });

@@ -2,6 +2,7 @@ import Container from "@/app/components/Elements/Container";
 import { BracketLink, SectionLabel, TwoTone } from "@/app/components/Elements/Editorial";
 import Lottie from "@/app/components/Lottie";
 import AuditForm from "@/app/components/AuditForm";
+import { BOOKING_URL } from "@/app/lib/site";
 
 const AREAS = ["Visibility", "Conversion", "Speed", "Accessibility"];
 
@@ -39,8 +40,8 @@ const LeadMagnet = () => (
           <div className="mt-10" data-reveal>
             <AuditForm placement="section" />
             <p className="mt-5 text-[14px] text-white/45">
-              Want to check your Google presence and follow-up too?{" "}
-              <BracketLink href="/checklist">Take the 30-point checklist</BracketLink>
+              Rather talk it through with a person?{" "}
+              <BracketLink href={BOOKING_URL} external>Book a 30-minute call</BracketLink>
             </p>
           </div>
         </div>

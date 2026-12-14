@@ -183,25 +183,6 @@ a, button {
   .marquee-track { animation: none; }
 }
 
-/* ─── Checklist print / save as PDF ───────────────── */
-/* Only the checklist page prints its own layout; other pages are unaffected. */
-@media print {
-  body:has(#checklist-print) > :not(main),
-  body:has(#checklist-print) #tidio-chat {
-    display: none !important;
-  }
-  body:has(#checklist-print) .noise::after {
-    display: none;
-  }
-  #checklist-print {
-    display: block;
-  }
-  #checklist-print aside {
-    position: static;
-    margin-top: 32px;
-  }
-}
-
 /* ─── Editorial art direction ─────────────────────── */
 
 /* Crop marks in each corner, drawn with gradients so no extra elements. */

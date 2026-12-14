@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { SITE_URL, BOOKING_URL } from "@/app/lib/site";
+import { SITE_URL, BOOKING_URL, PAGELENS_URL } from "@/app/lib/site";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
@@ -499,8 +499,8 @@ export default async function ProjectPage({ params }: Props) {
                 <Button href={BOOKING_URL} target="_blank" rel="noopener noreferrer" variant="primary">
                   Book a free pipeline review
                 </Button>
-                <Button href="/checklist" variant="outline-dark" icon={false}>
-                  Or score your site first
+                <Button href={PAGELENS_URL} target="_blank" rel="noopener" variant="outline-dark" icon={false}>
+                  Or audit your site first
                 </Button>
               </div>
             </div>

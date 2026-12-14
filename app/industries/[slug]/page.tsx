@@ -88,7 +88,7 @@ export default async function IndustryPage({ params }: Props) {
 
             <div className="fx-up mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-[14px] text-white/45" style={{ ["--d" as string]: "0.3s" }}>
               <span>Want more leads now?</span>
-              <BracketLink href="/#contact">Book a free 30-minute pipeline review</BracketLink>
+              <BracketLink href={BOOKING_URL} external>Book a free 30-minute pipeline review</BracketLink>
             </div>
           </div>
         </Container>

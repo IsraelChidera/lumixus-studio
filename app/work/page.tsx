@@ -7,7 +7,7 @@ import Button from "@/app/components/Elements/Button";
 import BeforeAfter from "@/app/components/BeforeAfter";
 import { EVIDENCE_LABEL, projects, visibleResults } from "@/app/lib/projects";
 import { screens } from "@/app/lib/screens";
-import { SITE_URL, BOOKING_URL } from "@/app/lib/site";
+import { SITE_URL, BOOKING_URL, PAGELENS_URL } from "@/app/lib/site";
 
 export const metadata: Metadata = {
   title: "Client Work & Case Studies",
@@ -199,16 +199,16 @@ export default function WorkPage() {
                 Want to know what your before-and-after could look like?
               </h2>
               <p className="mt-4 text-muted text-[16px] max-w-xl leading-relaxed">
-                Book a free 30-minute pipeline review, or start with the 30-point checklist and see where your site
-                stands today.
+                Book a free 30-minute pipeline review, or run a free PageLens audit and see where your site is losing
+                leads today.
               </p>
             </div>
             <div className="flex flex-col sm:flex-row gap-3">
               <Button href={BOOKING_URL} target="_blank" rel="noopener noreferrer" variant="primary">
                 Book a free pipeline review
               </Button>
-              <Button href="/checklist" variant="outline" icon={false}>
-                Take the checklist
+              <Button href={PAGELENS_URL} target="_blank" rel="noopener" variant="outline" icon={false}>
+                Get a free lead audit
               </Button>
             </div>
           </div>

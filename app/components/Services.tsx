@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BOOKING_URL } from "@/app/lib/site";
 import { MdArrowOutward } from "react-icons/md";
 import Container from "@/app/components/Elements/Container";
 import { SectionLabel, TwoTone } from "@/app/components/Elements/Editorial";
@@ -23,6 +24,7 @@ const services = [
     ],
     note: "Fee credited if you go on to the full build",
     cta: "Ask about the audit",
+    href: "#contact",
     featured: false,
   },
   {
@@ -41,6 +43,7 @@ const services = [
     ],
     note: "One-time project, fixed scope. Ad spend paid separately",
     cta: "Book a free pipeline review",
+    href: BOOKING_URL,
     featured: true,
   },
   {
@@ -59,6 +62,7 @@ const services = [
     ],
     note: "Reviewed every month, ad spend billed separately",
     cta: "Ask about ads management",
+    href: "#contact",
     featured: false,
   },
 ];
@@ -147,7 +151,8 @@ const Services = () => {
                 <div className="mt-auto pt-8">
                   <p className={`text-[13px] mb-4 ${f ? "text-white/40" : "text-ink/45"}`}>{s.note}</p>
                   <Link
-                    href="#contact"
+                    href={s.href}
+                    {...(s.href.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })}
                     className={`inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold transition-colors ${
                       f ? "bg-fog text-ink hover:bg-white" : "bg-ink/[0.06] text-ink hover:bg-primary hover:text-white"
                     }`}
