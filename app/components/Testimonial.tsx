@@ -58,7 +58,7 @@ const Testimonial = () => {
   return (
     <section id="testimonials" className="cv-auto py-24 sm:py-36 bg-ink">
       <Container>
-        <SectionLabel index="07" label="Clients" caption="In their words." />
+        <SectionLabel index="05" label="Clients" caption="In their words." />
 
         {/* The featured quote in full, set in the serif voice */}
         <figure className="mt-14 sm:mt-20 max-w-5xl">

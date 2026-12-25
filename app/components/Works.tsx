@@ -145,7 +145,7 @@ const featured = [...projects.filter((p) => p.flagship), ...projects.filter((p) 
 const Works = () => (
   <section id="works" className="cv-auto py-24 sm:py-36 bg-ink">
     <Container>
-      <SectionLabel index="03" label="Selected work" caption="Before. After. Evidence." />
+      <SectionLabel index="04" label="Selected work" caption="Before. After. Evidence." />
 
       <div className="mt-14 sm:mt-20 grid lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] gap-8 lg:gap-20 items-end mb-14 sm:mb-20">
         <TwoTone lead="Work that brings in business." turn="Measured in leads and sales." />

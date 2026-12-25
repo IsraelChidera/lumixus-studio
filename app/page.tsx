@@ -1,18 +1,17 @@
 import type { Metadata } from "next";
 import Hero from "./components/Hero";
-import StartProject from "./components/StartProject";
-import Problems from "./components/PainPoints";
-import Services from "./components/Services";
+import Ticker from "./components/Ticker";
+import Problem from "./components/PainPoints";
+import AcquisitionSystem from "./components/AcquisitionSystem";
+import Offers from "./components/Services";
 import Works from "./components/Works";
-import Process from "./components/Process";
-import WhyLumixus from "./components/Pricing";
-import Testimonial from "./components/Testimonial";
-import Faq from "./components/Faq";
-import Contact from "./components/BookACall";
-import LeadMagnet from "./components/LeadMagnet";
-import ScrollFX from "./components/ScrollFX";
 import Results from "./components/Results";
 import Founder from "./components/Founder";
+import Testimonial from "./components/Testimonial";
+import Faq from "./components/Faq";
+import StartLanes from "./components/StartLanes";
+import Contact from "./components/BookACall";
+import ScrollFX from "./components/ScrollFX";
 import { SITE_URL, SITE_TITLE, SITE_DESCRIPTION } from "./lib/site";
 
 export const metadata: Metadata = {
@@ -29,49 +28,49 @@ export const metadata: Metadata = {
   }
 };
 
+// The page argues one thing: winning clients takes every channel working as
+// one path, and Lumixus runs the whole path. Light sections make the case,
+// dark sections carry the proof and the ways to start.
 export default function Home() {
   return (
     <main className="bg-ink text-fog">
       {/* Scroll choreography for the data-reveal / data-draw / data-parallax hooks below */}
       <ScrollFX />
 
-      {/* Hero: typed eyebrow, two-tone headline, lead magnet first */}
+      {/* Promise, free PageLens audit, and one client's journey across our channels */}
       <Hero />
 
-      {/* Social proof: marquee of client names */}
-      <StartProject />
+      {/* Services and the numbers they move, as a market ticker */}
+      <Ticker />
 
-      {/* 01 The problem buyers recognise */}
-      <Problems />
+      {/* 01 Five vendors, nobody owns new clients */}
+      <Problem />
 
-      {/* 02 The three productized offers */}
-      <Services />
+      {/* 02 Strategy → attention → conversion → follow-up, every service in its place */}
+      <AcquisitionSystem />
 
-      {/* 03 Selected work: the flagship case studies */}
+      {/* 03 Growth Audit, Client Acquisition System, Growth Partner */}
+      <Offers />
+
+      {/* 04 Selected work: the flagship case studies */}
       <Works />
 
-      {/* Client-reported numbers, full bleed: the page's change of pace */}
+      {/* Client-reported numbers, full bleed */}
       <Results />
 
-      {/* 04 How we work: the cycle with steps in the corners */}
-      <Process />
-
-      {/* The person behind the system */}
+      {/* The person behind the team */}
       <Founder />
 
-      {/* 05 Free tool: the PageLens audit */}
-      <LeadMagnet />
-
-      {/* 06 Why Lumixus: comparison */}
-      <WhyLumixus />
-
-      {/* 07 Clients in their words */}
+      {/* 05 Clients in their words */}
       <Testimonial />
 
-      {/* 08 FAQ */}
+      {/* 06 FAQ */}
       <Faq />
 
-      {/* 09 Contact: form and booking */}
+      {/* 07 Three ways in: PageLens, the form, a call */}
+      <StartLanes />
+
+      {/* 08 Contact form and booking */}
       <Contact />
     </main>
   );

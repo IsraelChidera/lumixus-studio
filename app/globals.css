@@ -410,3 +410,24 @@ a, button {
   .scan-icon { background: #3600ff; border-color: #3600ff; }
   .scan-done { opacity: 1; }
 }
+
+/* ─── Client acquisition homepage ─────────────────── */
+
+/* Faint 48px grid paper behind the light sections. */
+.paper {
+  background-image:
+    linear-gradient(rgba(25, 21, 51, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(25, 21, 51, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Market ticker: two copies of the row slide left for a seamless loop. */
+.ticker-track { animation: ticker 42s linear infinite; }
+.ticker-track:hover { animation-play-state: paused; }
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track { animation: none; }
+}

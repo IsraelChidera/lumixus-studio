@@ -8,9 +8,9 @@ import { MdArrowOutward } from "react-icons/md";
 import { BOOKING_URL, PAGELENS_URL } from "@/app/lib/site";
 
 const navLinks = [
-  { label: "Services", href: "/#services" },
+  { label: "What we do", href: "/#system" },
+  { label: "Offers", href: "/#offers" },
   { label: "Work", href: "/work" },
-  { label: "Process", href: "/#process" },
   { label: "Contact", href: "/#contact" },
   { label: "Journal", href: "/resources" }
 ];
@@ -55,8 +55,8 @@ const Navbar = () => {
         <nav
           className={`w-full max-w-[1100px] flex items-center justify-between gap-4 rounded-full border transition-all duration-300 ${
             scrolled
-              ? "bg-ink/80 border-white/10 shadow-xl shadow-black/30 backdrop-blur-xl py-2 pl-5 pr-2"
-              : "bg-ink/60 border-white/[0.07] backdrop-blur-md py-2.5 pl-6 pr-2.5"
+              ? "bg-ink/90 border-white/10 shadow-xl shadow-black/30 backdrop-blur-xl py-2 pl-5 pr-2"
+              : "bg-ink/90 border-white/[0.07] backdrop-blur-md py-2.5 pl-6 pr-2.5"
           }`}
         >
           {/* Logo */}
@@ -75,12 +75,21 @@ const Navbar = () => {
             ))}
           </ul>
 
-          {/* Desktop CTA */}
+          {/* Desktop CTAs */}
+          <div className="hidden lg:flex items-center gap-5">
+          <a
+            href={BOOKING_URL}
+            target="_blank"
+            rel="noopener"
+            className="font-mono text-[12px] text-white/75 hover:text-white transition-colors"
+          >
+            <span className="text-white/40">[</span> Book a call <span className="text-white/40">]</span>
+          </a>
           <a
             href={PAGELENS_URL}
             target="_blank"
             rel="noopener"
-            className="group hidden lg:inline-flex items-center gap-1 rounded-full bg-fog hover:bg-white text-ink font-mono text-[12px] px-4 py-2.5 transition-colors"
+            className="group inline-flex items-center gap-1 rounded-full bg-fog hover:bg-white text-ink font-mono text-[12px] px-4 py-2.5 transition-colors"
           >
             <span className="text-ink/40">[</span>
             <span className="px-1">Free lead audit</span>
@@ -89,6 +98,7 @@ const Navbar = () => {
             </span>
             <span className="text-ink/40">]</span>
           </a>
+          </div>
 
           {/* Mobile hamburger */}
           <button

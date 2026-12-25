@@ -13,7 +13,7 @@ const Faq = () => {
   return (
     <section id="faq" className="cv-auto py-24 sm:py-36 bg-ink">
       <Container>
-        <SectionLabel index="08" label="FAQ" caption="Straight answers." />
+        <SectionLabel index="06" label="FAQ" caption="Straight answers." />
         <div className="mt-14 sm:mt-20 grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-12 lg:gap-20">
           {/* ── Header + direct line ─────────────────────────────── */}
           <div className="lg:sticky lg:top-32 self-start">

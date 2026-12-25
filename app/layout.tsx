@@ -199,27 +199,27 @@ export default function RootLayout({
         "@type": "Offer",
         itemOffered: {
           "@type": "Service",
-          name: "Lead Growth Audit",
-          serviceType: "Lead generation and marketing audit",
-          description: "A review of how buyers find a business, its ad spend, landing pages and lead follow-up, with a prioritised plan to get more leads."
+          name: "Growth Audit",
+          serviceType: "Marketing and client acquisition audit",
+          description: "A review of a business's offer, website, ads, content and lead follow-up, with a ranked plan to win more clients."
         }
       },
       {
         "@type": "Offer",
         itemOffered: {
           "@type": "Service",
-          name: "Lead Generation System",
-          serviceType: "Lead generation system",
-          description: "Offer and messaging, landing and sales pages, ad campaign setup, lead capture, CRM, instant follow-up and conversion tracking."
+          name: "Client Acquisition System",
+          serviceType: "Client acquisition and lead generation system",
+          description: "Positioning and offer, website or landing pages, ad campaigns and video creative, CRM, tracking and instant lead follow-up, built and connected."
         }
       },
       {
         "@type": "Offer",
         itemOffered: {
           "@type": "Service",
-          name: "Ads & Growth Management",
-          serviceType: "Paid ads management and growth marketing",
-          description: "Ongoing ads management and optimisation, landing page testing, SEO, email nurture and monthly lead and revenue reporting."
+          name: "Growth Partner",
+          serviceType: "Ongoing ads management, video and content, and growth marketing",
+          description: "Monthly ads management and testing, video editing and content, SEO and page improvements, with a monthly report on new clients and cost per client."
         }
       }
     ],

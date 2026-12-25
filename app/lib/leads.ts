@@ -1,9 +1,10 @@
 // Shared lead definitions used by the contact form and the /api/leads route.
 
 export const SERVICE_OPTIONS = [
-  "Lead Growth Audit",
-  "Lead Generation System",
-  "Ads & Growth Management",
+  "Growth Audit",
+  "Client Acquisition System",
+  "Growth Partner (monthly)",
+  "One service (ads, video, website…)",
   "Not sure yet",
 ] as const;
 

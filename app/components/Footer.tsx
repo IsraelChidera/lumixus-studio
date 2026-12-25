@@ -96,9 +96,9 @@ const Footer = () => {
             <ul className="space-y-3">
               {[
                 { label: "Home", href: "/" },
-                { label: "Services", href: "/#services" },
+                { label: "What we do", href: "/#system" },
+                { label: "Offers", href: "/#offers" },
                 { label: "Client work", href: "/work" },
-                { label: "Process", href: "/#process" },
                 { label: "Free lead audit", href: PAGELENS_URL },
                 { label: "Journal", href: "/resources" }
               ].map((link) => (
@@ -119,12 +119,14 @@ const Footer = () => {
             <p className="text-sm font-semibold text-fog mb-5">Services</p>
             <ul className="space-y-3">
               {[
-                "Lead Growth Audit",
-                "Lead Generation System",
-                "Ads & Growth Management"
+                "Growth Audit",
+                "Client Acquisition System",
+                "Growth Partner",
+                "Ads & video creative",
+                "Websites & landing pages"
               ].map((s) => (
                 <li key={s}>
-                  <Link href="/#services" className="text-sm text-white/50 hover:text-lilac transition-colors">
+                  <Link href="/#offers" className="text-sm text-white/50 hover:text-lilac transition-colors">
                     {s}
                   </Link>
                 </li>

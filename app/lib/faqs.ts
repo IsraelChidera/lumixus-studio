@@ -11,7 +11,7 @@ export const faqs: FaqItem[] = [
   {
     question: "We already have a website and run some marketing. Can you still help?",
     answer:
-      "Yes, and that's usually where we start. The question isn't whether you have a website or ads, it's whether they bring in leads. Run your site through PageLens for free, or start with the Lead Growth Audit and we'll show you where leads and money are leaking before you commit to anything bigger.",
+      "Yes, and that's usually where we start. The question isn't whether you have a website or ads, it's whether they bring in leads. Run your site through PageLens for free, or start with the Growth Audit and we'll show you where leads and money are leaking before you commit to anything bigger.",
   },
   {
     question: "Do you run ads?",
@@ -19,19 +19,24 @@ export const faqs: FaqItem[] = [
       "Yes. We plan, set up, manage and optimise paid campaigns, and build the landing pages they send people to, so the clicks you pay for turn into enquiries. Ad spend is paid by you directly to the platform, kept separate from our fees, and we report on leads and cost per lead, not clicks.",
   },
   {
-    question: "How is this different from hiring a web designer, an ads freelancer or a content agency?",
+    question: "Do you do video editing and content?",
     answer:
-      "Each of them owns one piece, and none of them owns the result. We run the whole path from getting seen to signed client: ads, landing pages, search, lead capture and follow-up. That's why we can report on leads, cost per lead and clients won, not just traffic.",
+      "Yes. We edit ad videos, short-form content and the creative your campaigns run on, and plan the content that keeps you in front of buyers. It's made to bring in enquiries, so we judge it on leads and clients, not views alone. You can hire us for video on its own or as part of a bigger engagement.",
+  },
+  {
+    question: "How is this different from hiring a web designer, an ads freelancer, a video editor or a content agency?",
+    answer:
+      "Each of them owns one piece, and none of them owns the result. We run the whole path from getting seen to signed client: strategy, ads, video, websites and landing pages, search, lead capture and follow-up. That's why we can report on leads, cost per lead and clients won, not just traffic.",
   },
   {
     question: "How much does it cost?",
     answer:
-      "It depends on scope, so we price after the audit, not before. A Lead Generation System is a one-time, fixed-scope project. Ads & Growth Management is a monthly engagement. Any advertising spend is paid directly by you and kept separate from our fees.",
+      "It depends on scope, so we price after the audit, not before. A Client Acquisition System is a one-time, fixed-scope project. Growth Partner is a monthly engagement. Single services, like video editing or one landing page, are quoted on their own. Any advertising spend is paid directly by you and kept separate from our fees.",
   },
   {
     question: "How long until we see results?",
     answer:
-      "A Lead Generation System usually launches in four to eight weeks. Paid campaigns can start bringing in enquiries soon after launch, while search and content build over months, and B2B sales cycles add time on top. We won't promise lead numbers we can't stand behind - we agree the measures with you up front and report against them every month.",
+      "A Client Acquisition System usually launches in four to eight weeks. Paid campaigns can start bringing in enquiries soon after launch, while search and content build over months, and B2B sales cycles add time on top. We won't promise lead numbers we can't stand behind - we agree the measures with you up front and report against them every month.",
   },
   {
     question: "How do you measure success?",

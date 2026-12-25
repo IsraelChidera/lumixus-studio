@@ -165,7 +165,7 @@ const BookACall = () => {
 
       <Container className="relative z-10">
         {/* ── Headline ─────────────────────────────────────────────── */}
-        <SectionLabel index="09" label="Contact" caption="We reply within one business day." />
+        <SectionLabel index="08" label="Contact" caption="We reply within one business day." />
 
         <div className="mt-14 sm:mt-20 mb-14 sm:mb-16">
           <TwoTone lead="Ready for more leads?" turn="Let's fill your pipeline." size="clamp(34px, 4.6vw, 64px)" />
