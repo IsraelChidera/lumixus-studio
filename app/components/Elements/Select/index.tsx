@@ -11,14 +11,19 @@ type Props = {
   /** Accessible name; defaults to the placeholder */
   label?: string;
   name?: string;
+  /** id for the trigger, so a visible <label htmlFor> can point at it */
+  id?: string;
+  /** "dark" for ink sections, "light" for fog sections */
+  tone?: "dark" | "light";
 };
 
 /**
- * Dark, on-brand dropdown for the contact form. Follows the ARIA "select-only
+ * On-brand dropdown for the contact form, dark or light. Follows the ARIA "select-only
  * combobox" pattern: arrow keys, Home/End, Enter/Space, Escape and typing a
  * letter all work, and a click outside closes it.
  */
-const Select = ({ value, onChange, onBlur, options, placeholder, label, name }: Props) => {
+const Select = ({ value, onChange, onBlur, options, placeholder, label, name, id: triggerId, tone = "dark" }: Props) => {
+  const light = tone === "light";
   const [open, setOpen] = useState(false);
   const [highlight, setHighlight] = useState(0);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -111,6 +116,7 @@ const Select = ({ value, onChange, onBlur, options, placeholder, label, name }: 
     <div ref={rootRef} className="relative">
       <button
         type="button"
+        id={triggerId}
         name={name}
         role="combobox"
         aria-haspopup="listbox"
@@ -122,12 +128,18 @@ const Select = ({ value, onChange, onBlur, options, placeholder, label, name }: 
         onKeyDown={onKeyDown}
         onBlur={() => !open && onBlur?.()}
         className={`w-full flex items-center justify-between gap-3 rounded-xl border px-4 py-3.5 text-sm text-left transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 ${
-          open ? "border-primary/60 bg-white/[0.08]" : "border-white/15 bg-white/5 hover:border-white/30"
+          light
+            ? open
+              ? "border-primary bg-white"
+              : "border-ink/20 bg-white hover:border-ink/40"
+            : open
+              ? "border-primary/60 bg-white/[0.08]"
+              : "border-white/15 bg-white/5 hover:border-white/30"
         }`}
       >
-        <span className={`truncate ${value ? "text-white" : "text-white/30"}`}>{value || placeholder}</span>
+        <span className={`truncate ${light ? (value ? "text-ink" : "text-ink/50") : value ? "text-white" : "text-white/30"}`}>{value || placeholder}</span>
         <svg
-          className={`w-4 h-4 flex-shrink-0 text-white/45 transition-transform duration-200 ${open ? "rotate-180 text-white/80" : ""}`}
+          className={`w-4 h-4 flex-shrink-0 transition-transform duration-200 ${light ? "text-ink/55" : "text-white/45"} ${open ? `rotate-180 ${light ? "text-ink" : "text-white/80"}` : ""}`}
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
@@ -145,7 +157,11 @@ const Select = ({ value, onChange, onBlur, options, placeholder, label, name }: 
         aria-label={label ?? placeholder}
         tabIndex={-1}
         hidden={!open}
-        className="absolute z-30 left-0 right-0 mt-2 max-h-64 overflow-auto rounded-xl border border-white/10 bg-[#1a1930] p-1.5 shadow-[0_24px_60px_-12px_rgba(0,0,0,0.6)]"
+        className={`absolute z-30 left-0 right-0 mt-2 max-h-64 overflow-auto rounded-xl border p-1.5 ${
+          light
+            ? "border-ink/15 bg-white shadow-[0_24px_60px_-12px_rgba(25,21,51,0.25)]"
+            : "border-white/10 bg-[#1a1930] shadow-[0_24px_60px_-12px_rgba(0,0,0,0.6)]"
+        }`}
       >
         {options.map((opt, i) => {
           const selected = i === selectedIndex;
@@ -160,12 +176,14 @@ const Select = ({ value, onChange, onBlur, options, placeholder, label, name }: 
               onMouseDown={(e) => e.preventDefault()}
               onClick={() => choose(i)}
               className={`flex items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-sm cursor-pointer select-none transition-colors ${
-                active ? "bg-primary/25 text-white" : "text-white/75"
-              } ${selected ? "font-semibold text-white" : ""}`}
+                light
+                  ? `${active ? "bg-primary/10 text-ink" : "text-ink/80"} ${selected ? "font-semibold text-ink" : ""}`
+                  : `${active ? "bg-primary/25 text-white" : "text-white/75"} ${selected ? "font-semibold text-white" : ""}`
+              }`}
             >
               {opt}
               {selected && (
-                <svg className="w-4 h-4 text-[#a7a9ff] flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} aria-hidden="true">
+                <svg className={`w-4 h-4 flex-shrink-0 ${light ? "text-primary" : "text-[#a7a9ff]"}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                 </svg>
               )}

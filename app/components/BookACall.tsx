@@ -1,6 +1,5 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import { MdArrowOutward } from "react-icons/md";
 import * as yup from "yup";
 import { Controller, useForm, type Resolver } from "react-hook-form";
@@ -50,16 +49,19 @@ type FormValues = {
 };
 type FieldName = keyof FormValues;
 
-const benefits = [
-  "A personal reply within one business day",
-  "A short call to see if we're a fit",
-  "No pitch decks, no pressure",
+// What happens after someone sends the form, so the next step is never a guess.
+const NEXT_STEPS = [
+  { n: "01", title: "We read it ourselves", body: "A personal reply within one business day, not an autoresponder." },
+  { n: "02", title: "A 30-minute call", body: "How you win clients today, where it's leaking, and whether we're a fit." },
+  { n: "03", title: "A plan you can use", body: "The first moves we'd make, with or without us. No pitch deck." },
 ];
 
 const inputClasses = (hasError: boolean) =>
-  `w-full rounded-xl border px-4 py-3.5 text-sm text-white placeholder:text-white/30 bg-white/5 focus:bg-white/[0.08] transition-colors ${
-    hasError ? "border-red-400/60" : "border-white/15"
+  `w-full rounded-xl border bg-white px-4 py-3.5 text-[15px] text-ink placeholder:text-ink/45 transition-colors focus:outline-none focus:ring-2 focus:ring-primary/30 ${
+    hasError ? "border-red-500" : "border-ink/20 hover:border-ink/40 focus:border-primary"
   }`;
+
+const labelClasses = "mb-1.5 block text-[13px] font-medium text-ink/80";
 
 // UTM tags and click IDs, so each lead shows which campaign or post sent it.
 const readAttribution = () => {
@@ -154,79 +156,83 @@ const BookACall = () => {
 
   const fieldError = (name: FieldName) =>
     errors[name] ? (
-      <p id={`${name}-error`} className="text-red-400 text-xs mt-1.5">
+      <p id={`${name}-error`} className="mt-1.5 text-xs text-red-600">
         {errors[name]?.message as string}
       </p>
     ) : null;
 
   return (
-    <section id="contact" className="cv-auto relative py-24 sm:py-36 bg-ink overflow-hidden">
-      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/10 rounded-full blur-[160px] pointer-events-none" />
+    <section id="contact" className="paper cv-auto relative border-t border-ink/10 bg-fog text-ink py-24 sm:py-32">
+      <Container>
+        <SectionLabel index="08" label="Contact" caption="We reply within one business day." tone="light" />
 
-      <Container className="relative z-10">
-        {/* ── Headline ─────────────────────────────────────────────── */}
-        <SectionLabel index="08" label="Contact" caption="We reply within one business day." />
-
-        <div className="mt-14 sm:mt-20 mb-14 sm:mb-16">
-          <TwoTone lead="Ready for more leads?" turn="Let's fill your pipeline." size="clamp(34px, 4.6vw, 64px)" />
-        </div>
-
-        <div className="crop grid lg:grid-cols-5 gap-16 items-start p-6 sm:p-12" data-reveal>
-          {/* Left: Info */}
-          <div className="lg:col-span-2">
-            <p className="text-white/45 text-[16px] leading-relaxed">
-              Tell us about your business and how you win clients today. We read
-              every message ourselves.
+        <div className="mt-14 sm:mt-20 grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16 items-start">
+          {/* Left: what to expect, and other ways to reach us */}
+          <div>
+            <TwoTone
+              lead="Tell us what you need."
+              turn="We'll show you how to win the clients."
+              tone="light"
+              size="clamp(34px, 4.2vw, 58px)"
+            />
+            <p className="mt-6 max-w-md text-[17px] leading-relaxed text-ink/75" data-reveal>
+              Ads, a new website, video, a full growth engine or just a second opinion. Tell us about your business
+              and where new clients should be coming from.
             </p>
 
-            <ul className="mt-8 space-y-3">
-              {benefits.map((b) => (
-                <li key={b} className="flex items-center gap-3 text-sm text-white/60">
-                  <span className="w-5 h-5 rounded-full bg-primary/15 border border-primary/25 flex-shrink-0 flex items-center justify-center">
-                    <svg className="w-2.5 h-2.5 text-lilac" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                    </svg>
+            <ol className="mt-10 border-t border-ink/15" data-reveal>
+              {NEXT_STEPS.map((step) => (
+                <li key={step.n} className="flex gap-5 border-b border-ink/15 py-5">
+                  <span className="font-serif text-[30px] leading-none text-primary">{step.n}</span>
+                  <span>
+                    <span className="block text-[16px] font-semibold">{step.title}</span>
+                    <span className="mt-1 block text-[14px] leading-relaxed text-ink/70">{step.body}</span>
                   </span>
-                  {b}
                 </li>
               ))}
-            </ul>
+            </ol>
 
-            <div className="mt-10 p-5 rounded-2xl bg-white/[0.04] border border-white/10">
-              <p className="text-xs font-semibold tracking-wider uppercase text-white/50 mb-1">Prefer a quick call?</p>
+            <div className="mt-8 flex flex-col gap-3 text-[14px]" data-reveal>
               <a
                 href={BOOKING_URL}
-                className="text-sm font-semibold text-white hover:text-lilac transition-colors flex items-center gap-1"
+                target="_blank"
+                rel="noopener"
+                className="inline-flex items-center gap-2 font-semibold text-ink hover:text-primary transition-colors"
               >
-                Book a 30-minute pipeline review <MdArrowOutward />
+                Rather talk now? Book a 30-minute call <MdArrowOutward aria-hidden="true" />
+              </a>
+              <a href="mailto:lumixusstudio@gmail.com" className="text-ink/70 hover:text-primary transition-colors">
+                Or email lumixusstudio@gmail.com
               </a>
             </div>
           </div>
 
-          {/* Right: Form */}
-          <div className="lg:col-span-3" aria-live="polite">
+          {/* Right: the form */}
+          <div className="rounded-md border border-ink/15 bg-white p-6 sm:p-10 shadow-[0_30px_80px_-40px_rgba(25,21,51,0.35)]" aria-live="polite">
             {status === "sent" ? (
-              <div className="rounded-2xl bg-white/5 border border-white/10 p-8 sm:p-10">
-                <div className="w-12 h-12 rounded-full bg-primary/15 border border-primary/25 flex items-center justify-center mb-5">
-                  <svg className="w-6 h-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <div className="py-4">
+                <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
+                  <svg className="h-6 w-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                   </svg>
                 </div>
-                <h3 className="text-xl font-bold text-white mb-2">
+                <h3 className="mb-2 text-xl font-semibold text-ink">
                   Thanks{lead ? `, ${lead.name.split(" ")[0]}` : ""}. Your message is in.
                 </h3>
-                <p className="text-[15px] text-white/55 leading-relaxed max-w-md">
+                <p className="max-w-md text-[15px] leading-relaxed text-ink/70">
                   {lead?.autoReply
                     ? `We've sent a confirmation to ${lead.email} and will reply personally within one business day.`
                     : "We'll reply personally within one business day."}{" "}
-                  Want to skip the back-and-forth? Pick a time for your pipeline review now.
+                  Want to skip the back-and-forth? Pick a time for your strategy call now.
                 </p>
-                <div className="mt-7 flex flex-col sm:flex-row gap-3">
+                <div className="mt-7 flex flex-col gap-3 sm:flex-row">
                   <a
                     href={bookingLink}
-                    className="inline-flex items-center justify-center gap-2 bg-primary hover:bg-secondary text-white font-semibold px-6 py-3.5 rounded-full text-sm transition-colors"
+                    target="_blank"
+                    rel="noopener"
+                    className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-secondary"
                   >
-                    Book your call now <MdArrowOutward />
+                    Book your call now <MdArrowOutward aria-hidden="true" />
                   </a>
                   <button
                     type="button"
@@ -234,28 +240,30 @@ const BookACall = () => {
                       setStatus("idle");
                       shownAt.current = Date.now();
                     }}
-                    className="inline-flex items-center justify-center text-white/55 hover:text-white text-sm font-semibold px-6 py-3.5 rounded-full border border-white/15 hover:border-white/35 transition-colors"
+                    className="inline-flex items-center justify-center rounded-full border border-ink/20 px-6 py-3.5 text-sm font-semibold text-ink/70 transition-colors hover:border-ink/40 hover:text-ink"
                   >
                     Send another message
                   </button>
                 </div>
               </div>
             ) : (
-              <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
+              <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
+                <p className="font-mono text-[12px] uppercase tracking-[0.14em] text-ink/60">Send us a message</p>
+
                 {/* Honeypot: hidden from people, filled by bots */}
-                <div className="absolute -left-[10000px] w-px h-px overflow-hidden" aria-hidden="true">
+                <div className="absolute -left-[10000px] h-px w-px overflow-hidden" aria-hidden="true">
                   <label htmlFor="company_fax">Leave this field empty</label>
                   <input id="company_fax" ref={hpRef} type="text" tabIndex={-1} autoComplete="off" />
                 </div>
 
-                <div className="grid sm:grid-cols-2 gap-4">
+                <div className="grid gap-5 sm:grid-cols-2">
                   <div>
+                    <label htmlFor="c-name" className={labelClasses}>Full name</label>
                     <input
+                      id="c-name"
                       type="text"
                       autoComplete="name"
                       {...register("fullName")}
-                      placeholder="Full name"
-                      aria-label="Full name"
                       aria-invalid={!!errors.fullName}
                       aria-describedby={errors.fullName ? "fullName-error" : undefined}
                       className={inputClasses(!!errors.fullName)}
@@ -263,12 +271,12 @@ const BookACall = () => {
                     {fieldError("fullName")}
                   </div>
                   <div>
+                    <label htmlFor="c-email" className={labelClasses}>Work email</label>
                     <input
+                      id="c-email"
                       type="email"
                       autoComplete="email"
                       {...register("email")}
-                      placeholder="Work email"
-                      aria-label="Work email"
                       aria-invalid={!!errors.email}
                       aria-describedby={errors.email ? "email-error" : undefined}
                       className={inputClasses(!!errors.email)}
@@ -277,14 +285,14 @@ const BookACall = () => {
                   </div>
                 </div>
 
-                <div className="grid sm:grid-cols-2 gap-4">
+                <div className="grid gap-5 sm:grid-cols-2">
                   <div>
+                    <label htmlFor="c-business" className={labelClasses}>Company name</label>
                     <input
+                      id="c-business"
                       type="text"
                       autoComplete="organization"
                       {...register("business")}
-                      placeholder="Company name"
-                      aria-label="Company name"
                       aria-invalid={!!errors.business}
                       aria-describedby={errors.business ? "business-error" : undefined}
                       className={inputClasses(!!errors.business)}
@@ -292,12 +300,14 @@ const BookACall = () => {
                     {fieldError("business")}
                   </div>
                   <div>
+                    <label htmlFor="c-phone" className={labelClasses}>
+                      Phone or WhatsApp <span className="text-ink/50">(optional)</span>
+                    </label>
                     <input
+                      id="c-phone"
                       type="tel"
                       autoComplete="tel"
                       {...register("phoneNumber")}
-                      placeholder="Phone / WhatsApp (optional)"
-                      aria-label="Phone or WhatsApp (optional)"
                       aria-invalid={!!errors.phoneNumber}
                       aria-describedby={errors.phoneNumber ? "phoneNumber-error" : undefined}
                       className={inputClasses(!!errors.phoneNumber)}
@@ -306,70 +316,96 @@ const BookACall = () => {
                   </div>
                 </div>
 
-                <div className="grid sm:grid-cols-2 gap-4">
-                  <input
-                    type="text"
-                    inputMode="url"
-                    autoComplete="url"
-                    {...register("website")}
-                    placeholder="Website (optional)"
-                    aria-label="Website (optional)"
-                    className={inputClasses(false)}
-                  />
-                  <Controller
-                    name="service"
-                    control={control}
-                    render={({ field }) => (
-                      <Select
-                        name={field.name}
-                        value={field.value}
-                        onChange={field.onChange}
-                        onBlur={field.onBlur}
-                        options={SERVICE_OPTIONS}
-                        placeholder="What do you need help with?"
-                      />
-                    )}
-                  />
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <div>
+                    <label htmlFor="c-website" className={labelClasses}>
+                      Website <span className="text-ink/50">(optional)</span>
+                    </label>
+                    <input
+                      id="c-website"
+                      type="text"
+                      inputMode="url"
+                      autoComplete="url"
+                      placeholder="yourcompany.com"
+                      {...register("website")}
+                      className={inputClasses(false)}
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="c-service" className={labelClasses}>What do you need help with?</label>
+                    <Controller
+                      name="service"
+                      control={control}
+                      render={({ field }) => (
+                        <Select
+                          id="c-service"
+                          tone="light"
+                          name={field.name}
+                          value={field.value}
+                          onChange={field.onChange}
+                          onBlur={field.onBlur}
+                          options={SERVICE_OPTIONS}
+                          placeholder="Choose one"
+                          label="What do you need help with?"
+                        />
+                      )}
+                    />
+                  </div>
                 </div>
 
-                <div className="grid sm:grid-cols-2 gap-4">
-                  <Controller
-                    name="budget"
-                    control={control}
-                    render={({ field }) => (
-                      <Select
-                        name={field.name}
-                        value={field.value}
-                        onChange={field.onChange}
-                        onBlur={field.onBlur}
-                        options={BUDGET_OPTIONS}
-                        placeholder="Approximate budget (optional)"
-                      />
-                    )}
-                  />
-                  <Controller
-                    name="timeline"
-                    control={control}
-                    render={({ field }) => (
-                      <Select
-                        name={field.name}
-                        value={field.value}
-                        onChange={field.onChange}
-                        onBlur={field.onBlur}
-                        options={TIMELINE_OPTIONS}
-                        placeholder="When do you want to start?"
-                        label="When do you want to start? (optional)"
-                      />
-                    )}
-                  />
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <div>
+                    <label htmlFor="c-budget" className={labelClasses}>
+                      Approximate budget <span className="text-ink/50">(optional)</span>
+                    </label>
+                    <Controller
+                      name="budget"
+                      control={control}
+                      render={({ field }) => (
+                        <Select
+                          id="c-budget"
+                          tone="light"
+                          name={field.name}
+                          value={field.value}
+                          onChange={field.onChange}
+                          onBlur={field.onBlur}
+                          options={BUDGET_OPTIONS}
+                          placeholder="Choose a range"
+                          label="Approximate budget (optional)"
+                        />
+                      )}
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="c-timeline" className={labelClasses}>
+                      When do you want to start? <span className="text-ink/50">(optional)</span>
+                    </label>
+                    <Controller
+                      name="timeline"
+                      control={control}
+                      render={({ field }) => (
+                        <Select
+                          id="c-timeline"
+                          tone="light"
+                          name={field.name}
+                          value={field.value}
+                          onChange={field.onChange}
+                          onBlur={field.onBlur}
+                          options={TIMELINE_OPTIONS}
+                          placeholder="Choose a timeline"
+                          label="When do you want to start? (optional)"
+                        />
+                      )}
+                    />
+                  </div>
                 </div>
 
                 <div>
+                  <label htmlFor="c-message" className={labelClasses}>How do you win clients today, and where is it getting stuck?</label>
                   <textarea
+                    id="c-message"
                     rows={5}
                     {...register("message")}
-                    placeholder="How do you win clients today, and where is it getting stuck?"
-                    aria-label="Your message"
                     aria-invalid={!!errors.message}
                     aria-describedby={errors.message ? "message-error" : undefined}
                     className={`${inputClasses(!!errors.message)} resize-none`}
@@ -378,7 +414,7 @@ const BookACall = () => {
                 </div>
 
                 {submitError && (
-                  <p role="alert" className="text-red-300 text-sm bg-red-500/10 border border-red-400/20 rounded-xl px-4 py-3">
+                  <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
                     {submitError}
                   </p>
                 )}
@@ -386,34 +422,18 @@ const BookACall = () => {
                 <button
                   type="submit"
                   disabled={status === "sending"}
-                  className="w-full flex items-center justify-center gap-2 bg-primary hover:bg-secondary disabled:opacity-60 text-white font-semibold py-4 rounded-full text-[15px] transition-colors"
+                  className="flex w-full items-center justify-center gap-2 rounded-full bg-primary py-4 text-[15px] font-semibold text-white transition-colors hover:bg-secondary disabled:opacity-60"
                 >
                   {status === "sending" ? "Sending…" : "Send message"}
-                  {status !== "sending" && <MdArrowOutward className="text-lg" />}
+                  {status !== "sending" && <MdArrowOutward className="text-lg" aria-hidden="true" />}
                 </button>
 
-                <p className="text-xs text-center text-white/30">
+                <p className="text-center text-xs text-ink/55">
                   We only use your details to reply to this enquiry. No spam, ever.
                 </p>
               </form>
             )}
           </div>
-        </div>
-
-        {/* ── Bottom rule + socials ──────────────────────────────── */}
-        <div className="flex items-center gap-6 mt-20 pt-8 border-t border-white/8">
-          <div className="flex-1" />
-          <Link href="https://www.instagram.com/lumixus.studio/" className="text-white/45 hover:text-white transition-colors text-xs tracking-wide">
-            Instagram
-          </Link>
-          <span className="text-white/10">·</span>
-          <Link href="mailto:lumixusstudio@gmail.com" className="text-white/45 hover:text-white transition-colors text-xs tracking-wide">
-            Email Us
-          </Link>
-          <span className="text-white/10">·</span>
-          <Link href="https://www.facebook.com/profile.php?id=61563258786419" className="text-white/45 hover:text-white transition-colors text-xs tracking-wide">
-            Facebook
-          </Link>
         </div>
       </Container>
     </section>
