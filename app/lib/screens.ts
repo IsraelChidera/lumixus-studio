@@ -6,6 +6,9 @@
 export type ProjectScreens = { desktop?: string; mobile?: string };
 
 export const screens: Record<string, ProjectScreens> = {
-  "clwcf": { desktop: "/work/clwcf.jpg" },
+  "clwcf": { desktop: "/work/clwcf.jpg", mobile: "/work/clwcf-mobile.jpg" },
+  "najec-fmcg": { desktop: "/work/najec-fmcg.jpg", mobile: "/work/najec-fmcg-mobile.jpg" },
   "werunam": { desktop: "/work/werunam.jpg", mobile: "/work/werunam-mobile.jpg" },
+  "scris-enterprise": { desktop: "/work/scris-enterprise.jpg", mobile: "/work/scris-enterprise-mobile.jpg" },
+  "chris-global": { desktop: "/work/chris-global.jpg", mobile: "/work/chris-global-mobile.jpg" },
 };

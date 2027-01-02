@@ -5,6 +5,7 @@ import { MdArrowOutward } from "react-icons/md";
 import Container from "@/app/components/Elements/Container";
 import Button from "@/app/components/Elements/Button";
 import BeforeAfter from "@/app/components/BeforeAfter";
+import { Showcase } from "@/app/components/Works";
 import { EVIDENCE_LABEL, projects, visibleResults } from "@/app/lib/projects";
 import { screens } from "@/app/lib/screens";
 import { SITE_URL, BOOKING_URL, PAGELENS_URL } from "@/app/lib/site";
@@ -12,19 +13,19 @@ import { SITE_URL, BOOKING_URL, PAGELENS_URL } from "@/app/lib/site";
 export const metadata: Metadata = {
   title: "Client Work & Case Studies",
   description:
-    "Before-and-after case studies from Lumixus Studio: a B2B repositioning for an FMCG distributor, a donation-first redesign for a children's cancer charity, and WeRunAm, our own quote-first logistics platform.",
+    "Websites and brands we built for a children's cancer charity, an FMCG distributor, a freight company and others: what we did and what each client got from it.",
   alternates: { canonical: `${SITE_URL}/work` },
   openGraph: {
     title: "Client Work & Case Studies | Lumixus Studio",
     description:
-      "Before-and-after client transformations: what each business started with, what we built, and what changed.",
+      "What we built for each client, and what they got from it.",
     url: `${SITE_URL}/work`,
     type: "website",
   },
 };
 
 export default function WorkPage() {
-  const flagships = projects.filter((p) => p.flagship && p.caseStudy);
+  const flagships = projects.filter((p) => p.flagship);
   const others = projects.filter((p) => !flagships.includes(p));
 
   return (
@@ -38,23 +39,12 @@ export default function WorkPage() {
             className="mt-5 font-bold text-white max-w-4xl"
             style={{ fontSize: "clamp(40px, 6vw, 80px)", letterSpacing: "-0.04em", lineHeight: 1.02 }}
           >
-            What changed when marketing started bringing in business.
+            What we built, and what each client got from it.
           </h1>
           <p className="mt-6 text-white/60 text-[17px] sm:text-[19px] leading-relaxed max-w-2xl">
-            Each story shows where the business started, what we changed and why, and what happened next. Every
-            result is labelled with where it came from, so you know what you&apos;re looking at.
+            A charity that needed donations, a distributor that needed orders, a property company that needed
+            enquiries. Open any project to see what we did and why.
           </p>
-          <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-[13px] text-white/55">
-            {Object.entries(EVIDENCE_LABEL).map(([key, label]) => (
-              <li key={key} className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#a7a9ff]" />
-                <span className="text-white/80 font-medium">{label}</span>
-                {key === "public" && "– check it on the live or archived site"}
-                {key === "client-reported" && "– shared by the client from their own data"}
-                {key === "our-records" && "– a delivery fact from our project files"}
-              </li>
-            ))}
-          </ul>
         </Container>
       </section>
 
@@ -63,8 +53,10 @@ export default function WorkPage() {
         <Container>
           <ol className="space-y-24 sm:space-y-32">
             {flagships.map((project, i) => {
-              const study = project.caseStudy!;
               const results = visibleResults(project.results);
+              // The strongest change where there is a before, otherwise the first value point
+              const change = project.comparison?.changes[0];
+              const lead = change ? { title: change.title, body: change.after } : project.value[0];
               return (
                 <li key={project.slug}>
                   <article>
@@ -108,11 +100,20 @@ export default function WorkPage() {
                       )}
                     </div>
 
-                    <BeforeAfter before={study.before} after={study.after} name={project.name} priority={i === 0} />
+                    {project.comparison ? (
+                      <BeforeAfter comparison={project.comparison} name={project.name} priority={i === 0} />
+                    ) : (
+                      <div
+                        className="relative aspect-[4/3] rounded-[28px] overflow-hidden"
+                        style={{ backgroundColor: project.tint }}
+                      >
+                        <Showcase project={project} priority={i === 0} large />
+                      </div>
+                    )}
 
                     <div className="mt-10 flex flex-col sm:flex-row sm:items-center justify-between gap-5 pt-8 border-t border-border">
-                      <p className="text-[15px] text-muted max-w-xl">
-                        {study.startingPoint[0]}
+                      <p className="text-[16px] text-text/75 leading-relaxed max-w-xl">
+                        <span className="font-semibold text-text">{lead.title}.</span> {lead.body}
                       </p>
                       <Button href={`/work/${project.slug}`} variant="primary">
                         Read the full case study
@@ -150,7 +151,7 @@ export default function WorkPage() {
                           fill
                           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                           className={`transition-transform duration-500 group-hover:scale-[1.03] ${
-                            p.imageStyle === "mockup" ? "object-contain p-6" : "object-cover object-top"
+                            p.imageStyle === "mockup" && !screens[p.slug] ? "object-contain p-6" : "object-cover object-top"
                           }`}
                         />
                       ) : (
@@ -196,7 +197,7 @@ export default function WorkPage() {
                 className="font-bold text-text max-w-3xl"
                 style={{ fontSize: "clamp(28px, 3.6vw, 48px)", letterSpacing: "-0.035em", lineHeight: 1.05 }}
               >
-                Want to know what your before-and-after could look like?
+                Want to know where your website loses customers?
               </h2>
               <p className="mt-4 text-muted text-[16px] max-w-xl leading-relaxed">
                 Book a free 30-minute pipeline review, or run a free PageLens audit and see where your site is losing

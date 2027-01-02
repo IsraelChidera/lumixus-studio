@@ -15,38 +15,6 @@ const hostOf = (url?: string) => {
   }
 };
 
-// WeRunAm has no screenshot in /public yet, so it gets a cover drawn in its
-// own brand colours. Add `image` to its entry in projects.ts to replace this.
-const WeRunAmCover = () => (
-  <div className="absolute inset-0 bg-[#1c120b] flex flex-col justify-center px-[9%] overflow-hidden">
-    <div
-      className="absolute -right-[18%] -top-[30%] w-[70%] aspect-square rounded-full bg-[#e66a10]/35 blur-3xl"
-      aria-hidden="true"
-    />
-    <p className="relative text-[#e66a10] font-bold tracking-tight text-[clamp(13px,1.3vw,16px)]">
-      WeRunAm
-    </p>
-    <p
-      className="relative mt-3 text-white font-bold leading-[1.02] tracking-[-0.03em]"
-      style={{ fontSize: "clamp(26px, 3.4vw, 50px)" }}
-    >
-      You need it done.
-      <br />
-      We run am.
-    </p>
-    <div className="relative mt-6 flex flex-wrap gap-2">
-      {["Market Run", "Errand Run", "Airport Rescue", "Import & Export"].map((s) => (
-        <span
-          key={s}
-          className="rounded-full border border-white/15 bg-white/[0.06] px-3 py-1 text-white/75 text-[clamp(10px,0.9vw,12px)] font-medium"
-        >
-          {s}
-        </span>
-      ))}
-    </div>
-  </div>
-);
-
 /** Browser chrome around a desktop capture. */
 const BrowserFrame = ({ host, children }: { host: string; children: ReactNode }) => (
   <div className="rounded-[10px] overflow-hidden bg-white ring-1 ring-black/[0.06] shadow-[0_40px_90px_-35px_rgba(15,14,26,0.55)]">
@@ -71,7 +39,16 @@ const BrowserFrame = ({ host, children }: { host: string; children: ReactNode })
  * A project's live site on its brand tint: desktop in a browser window, with
  * the phone view overlapping when a mobile capture exists.
  */
-export const Showcase = ({ project, priority = false }: { project: Project; priority?: boolean }) => {
+export const Showcase = ({
+  project,
+  priority = false,
+  large = false,
+}: {
+  project: Project;
+  priority?: boolean;
+  /** Full-width panels need a bigger source image */
+  large?: boolean;
+}) => {
   const host = hostOf(project.link);
   const shot = screens[project.slug];
   const desktop = shot?.desktop ?? (project.imageStyle === "mockup" ? undefined : project.image);
@@ -88,7 +65,7 @@ export const Showcase = ({ project, priority = false }: { project: Project; prio
             fill
             priority={priority}
             sizes="(max-width: 1024px) 90vw, 680px"
-            className="object-contain drop-shadow-[0_30px_40px_rgba(15,14,26,0.25)]"
+            className="object-contain"
           />
         </div>
       </div>
@@ -110,11 +87,9 @@ export const Showcase = ({ project, priority = false }: { project: Project; prio
               fill
               priority={priority}
               quality={90}
-              sizes="(max-width: 1024px) 85vw, 620px"
+              sizes={large ? "(max-width: 1300px) 80vw, 1040px" : "(max-width: 1024px) 85vw, 620px"}
               className="object-cover object-top"
             />
-          ) : project.slug === "werunam" ? (
-            <WeRunAmCover />
           ) : null}
         </BrowserFrame>
       </div>
@@ -128,7 +103,7 @@ export const Showcase = ({ project, priority = false }: { project: Project; prio
                 alt={`${project.name} website on mobile`}
                 fill
                 quality={90}
-                sizes="(max-width: 1024px) 22vw, 150px"
+                sizes={large ? "(max-width: 1300px) 22vw, 280px" : "(max-width: 1024px) 22vw, 150px"}
                 className="object-cover object-top"
               />
             </div>
@@ -145,13 +120,13 @@ const featured = [...projects.filter((p) => p.flagship), ...projects.filter((p) 
 const Works = () => (
   <section id="works" className="cv-auto py-24 sm:py-36 bg-ink">
     <Container>
-      <SectionLabel index="04" label="Selected work" caption="Before. After. Evidence." />
+      <SectionLabel index="04" label="Selected work" caption="What we built, and what it did." />
 
       <div className="mt-14 sm:mt-20 grid lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] gap-8 lg:gap-20 items-end mb-14 sm:mb-20">
         <TwoTone lead="Work that brings in business." turn="Measured in leads and sales." />
         <p className="text-white/55 text-[17px] leading-relaxed max-w-md" data-reveal>
-          Each project started with a business problem and ends with something you can check: a live site, an
-          archived before, or a result the client shared from their own data.
+          Websites and brands for a charity, a distributor, a property company and our own errand service. Open one
+          to see what we did and what the client got.
         </p>
       </div>
 
@@ -204,7 +179,7 @@ const Works = () => (
         <p className="text-white/45 text-sm max-w-md">
           Results marked client-reported were shared with us by the client from their own data.
         </p>
-        <BracketLink href="/work">See every project, before and after</BracketLink>
+        <BracketLink href="/work">See every project</BracketLink>
       </div>
     </Container>
   </section>

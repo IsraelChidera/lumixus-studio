@@ -132,7 +132,7 @@ export default async function IndustryPage({ params }: Props) {
       {proof.length > 0 && (
         <section className="py-20 sm:py-28">
           <Container>
-            <SectionLabel index="03" label="Related work" caption="Real projects, labelled results." />
+            <SectionLabel index="03" label="Related work" caption="Projects in your industry." />
             <ul className="mt-12 sm:mt-16 grid md:grid-cols-2 lg:grid-cols-3 gap-5">
               {proof.map((p) => (
                 <li key={p.slug}>
